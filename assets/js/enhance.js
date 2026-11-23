@@ -12,16 +12,22 @@
   var article = document.querySelector('.article-post');
   var isPost = !!article && !!document.querySelector('.entry-header') && !document.querySelector('.page-single, .hny-page-header');
 
+  // 접힌 참고 자료는 자체 summary로 열도록 두고, 현재 비교의 목차·구매 이동에서 제외한다.
+  // open 상태와 무관하게 같은 목차를 유지하고 과거 상품 이미지의 우선 로딩도 막는다.
+  function isPrimaryContent(element) {
+    return !element.closest('details');
+  }
+
   /* ---------- 1. 상품 블록 → 카드 ---------- */
   function buildCards() {
     if (!article) return [];
 
     // 생성기가 마크업에 .hny-card를 직접 넣은 새 글은 그대로 사용(중복 래핑 방지)
-    var existing = article.querySelectorAll('.hny-card');
-    if (existing.length) return Array.prototype.slice.call(existing);
+    var existing = Array.prototype.slice.call(article.querySelectorAll('.hny-card')).filter(isPrimaryContent);
+    if (existing.length) return existing;
 
     var cards = [];
-    var headings = Array.prototype.slice.call(article.querySelectorAll('h2'));
+    var headings = Array.prototype.slice.call(article.querySelectorAll('h2')).filter(isPrimaryContent);
 
     headings.forEach(function (h2) {
       var m = (h2.textContent || '').trim().match(/^(?:(\d+)위|상품\s*(\d+))$/);
@@ -99,11 +105,12 @@
   }
 
   /* ---------- 2. 목차 ---------- */
-  function buildToc(cardCount) {
+  function buildToc(cards) {
     if (!article || article.getAttribute('data-auto-toc') === 'false') return;
     var items = [];
 
     Array.prototype.slice.call(article.querySelectorAll('h2')).forEach(function (h2) {
+      if (!isPrimaryContent(h2)) return;
       if (h2.classList.contains('hny-rank')) return;
       var text = (h2.textContent || '').trim();
       if (!text) return;
@@ -120,11 +127,11 @@
       items.push({ id: h2.id, text: label });
     });
 
-    if (cardCount > 0) {
+    if (cards.length > 0) {
       // 상품 목록으로 가는 점프 링크를 두 번째 위치에 삽입
       items.splice(Math.min(1, items.length), 0, {
-        id: 'rank-1',
-        text: '상품 ' + cardCount + '개 구성 바로 보기',
+        id: cards[0].id,
+        text: '상품 ' + cards.length + '개 구성 바로 보기',
       });
     }
 
@@ -150,7 +157,7 @@
     toc.appendChild(ol);
 
     // 제휴 고지 뒤(있으면) 또는 본문 맨 앞에 삽입
-    var anchor = article.querySelector('p[style*="background:#fff8e1"]');
+    var anchor = Array.prototype.slice.call(article.querySelectorAll('p[style*="background:#fff8e1"]')).filter(isPrimaryContent)[0];
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(toc, anchor.nextSibling);
     else article.insertBefore(toc, article.firstChild);
   }
@@ -249,7 +256,7 @@
     if (isPost) {
       tuneImages(cards);
       addReadingTime();
-      buildToc(cards.length);
+      buildToc(cards);
     }
 
     var sticky = isPost ? buildStickyCta(cards) : null;
