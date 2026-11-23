@@ -16,10 +16,37 @@ layout: default
     {% assign catPosts = site.posts | where_exp: "post", "post.categories contains page.category" | where_exp: "post", "post.canonical_url == nil" %}
     <p class="hny-muted" style="text-align:center;font-size:14px;margin-bottom:24px;">총 {{ catPosts | size }}개의 글</p>
 
-    <div class="blog-grid-container">
+    {% assign category_selections = site.data.featured_comparisons.items | where: 'category', page.category | sort: 'category_order' %}
+    {% assign selected_paths = '|' %}
+    {% assign category_featured_count = 0 %}
+    {% capture category_featured_cards %}
+      {% for featured in category_selections %}
+        {% include select-comparison.html url=featured.url %}
+        {% if selected_post and selected_post.categories contains page.category %}
+          {% include postbox.html post=selected_post selection=featured placement='category_featured_card' %}
+          {% assign selected_paths = selected_paths | append: featured.url | append: '|' %}
+          {% assign category_featured_count = category_featured_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% if category_featured_count > 0 %}
+    <section class="hny-category-section" aria-labelledby="category-questions-heading">
+      <h2 id="category-questions-heading">먼저 살펴볼 구매 질문</h2>
+      <p class="hny-muted">비교할 구성·규격과 자료의 확인 범위를 함께 읽어보세요. 글 수정일이 가격 확인일을 뜻하지는 않습니다.</p>
+      <div class="blog-grid-container">{{ category_featured_cards }}</div>
+    </section>
+    {% endif %}
+    {% if catPosts.size > category_featured_count %}
+    <section class="hny-category-section" aria-labelledby="category-all-heading">
+      <h2 id="category-all-heading">{% if category_featured_count > 0 %}{{ page.category }}의 다른 상품 비교{% else %}{{ page.category }} 상품 비교{% endif %}</h2>
+      <div class="blog-grid-container">
         {% for post in catPosts %}
-            {% include postbox.html %}
+          {% assign remaining_path = post.url | url_decode %}
+          {% assign remaining_token = remaining_path | prepend: '|' | append: '|' %}
+          {% unless selected_paths contains remaining_token %}{% include postbox.html placement='category_catalog_card' %}{% endunless %}
         {% endfor %}
-    </div>
+      </div>
+    </section>
+    {% endif %}
 
 </div>

@@ -1,0 +1,17 @@
+{% assign carrier = site.data.carrier_comparison %}
+<section class="hny-comparison" aria-labelledby="carrier-dimensions">
+  <h2 id="carrier-dimensions">이동장 3모델의 외부·내부·입구 치수</h2>
+  <p>{{ carrier.checked_at }} 제조사 자료를 확인했습니다. {{ carrier.scope }} 치수는 <strong>{{ carrier.dimension_order }}</strong> 순서이며 단위는 cm입니다. 외부 치수를 내부 공간으로 대신 계산하지 않았습니다.</p>
+  <div class="hny-table-scroll" role="region" tabindex="0" aria-label="이동장 세 모델의 치수 비교">
+    <table class="hny-facts-table">
+      <caption>동일한 M 표기라도 실제 내부 공간은 다릅니다.</caption>
+      <thead><tr><th scope="col">정확한 모델·옵션</th><th scope="col">외부 크기<br>폭 × 깊이 × 높이</th><th scope="col">내부 크기<br>폭 × 깊이 × 높이</th><th scope="col">앞문을 뗀 입구<br>폭 × 높이</th><th scope="col">상단 입구<br>폭 × 깊이</th><th scope="col">본체 무게</th></tr></thead>
+      <tbody>{% for model in carrier.models %}
+        <tr id="{{ model.id }}"><th scope="row">{{ model.name }}<small>{{ model.variant }}</small>{% for source in model.sources %}<small><a href="{{ source.url | escape }}" rel="noopener">{{ source.label }}</a></small>{% endfor %}</th><td>{{ model.outer_cm | join: ' × ' }}</td><td>{{ model.inner_cm | join: ' × ' }}</td><td>{{ model.front_removed_cm | join: ' × ' }}</td><td>{% if model.top_open_cm %}{{ model.top_open_cm | join: ' × ' }}{% else %}수치 미확인{% endif %}</td><td>{{ model.weight_kg }}kg</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  <p><strong>입구는 사용 상태까지 확인하세요.</strong> 파인 M은 문을 붙인 입구가 33 × 31cm, 문을 떼면 36 × 31cm입니다. 캐리R M과 ATC-530의 문을 붙인 입구 수치는 위 출처에서 확인하지 못했습니다. 문을 뗀 치수만 보고 평소 출입 공간을 판단하지 마세요.</p>
+  <ul>{% for model in carrier.models %}<li><strong>{{ model.name }}:</strong> {{ model.note }}</li>{% endfor %}</ul>
+  <p>제조사의 내부 치수는 바닥에서 가장 좁은 부분을 재는 방법까지 설명하지 않을 수 있습니다. 두꺼운 매트, 급수기와 바닥 굴곡이 차지하는 공간도 따로 확인하세요. 이 표로 개별 반려동물의 적합성이나 차량 충돌 보호 성능을 판정하지 않습니다.</p>
+</section>

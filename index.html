@@ -27,14 +27,15 @@ description: "생활용품부터 식품, 디지털, 가전, 뷰티까지. 상품
 
   <section class="hny-home-section" aria-labelledby="home-comparisons-heading" data-placement="home_comparisons">
     <div class="hny-home-section-heading">
-      <div><h2 id="home-comparisons-heading">분야별 상품 비교</h2><p>상품마다 다른 구성과 선택 조건을 확인해 보세요.</p></div>
+      <div><h2 id="home-comparisons-heading">구매 질문으로 살펴보는 상품 비교</h2><p>구성·규격을 비교할 자료가 있는 글부터 살펴보세요. 가격 자료와 글 수정일은 따로 표시합니다.</p></div>
       <a class="hny-home-section-link" href="{{ '/all/' | relative_url }}">모든 비교 글 <span aria-hidden="true">→</span></a>
     </div>
     <div class="blog-grid-container">
-      {% for category in site.data.home_categories %}{% if category.feature %}
-        {% assign category_posts = site.categories[category.name] | where_exp: 'p', 'p.canonical_url == nil' %}
-        {% for post in category_posts limit:1 %}{% include postbox.html %}{% endfor %}
-      {% endif %}{% endfor %}
+      {% assign home_comparisons = site.data.featured_comparisons.items | where_exp: 'item', 'item.home_order != nil' | sort: 'home_order' %}
+      {% for featured in home_comparisons %}
+        {% include select-comparison.html url=featured.url %}
+        {% if selected_post %}{% include postbox.html post=selected_post selection=featured placement='home_comparison_card' %}{% endif %}
+      {% endfor %}
     </div>
   </section>
 

@@ -1,0 +1,21 @@
+{%- assign tent_spec = site.data.tent_comparison.options[include.option_id] -%}
+{%- if tent_spec -%}
+<div class="hny-tent-specs" id="tent-spec-{{ include.option_id | escape }}" aria-label="{{ tent_spec.model | escape }} 규격">
+  <p><strong>{{ tent_spec.dimensions | escape }}</strong><br>{{ tent_spec.use | escape }}</p>
+  <details>
+    <summary>설치 공간·차량 치수 확인</summary>
+    <dl>
+      <dt>설치할 자리</dt><dd>{{ tent_spec.space | escape }}</dd>
+      <dt>도킹·설치 방식</dt><dd>{{ tent_spec.docking | escape }}</dd>
+      <dt>차량 후면 허용 치수</dt><dd>{{ tent_spec.vehicleFit | escape }}</dd>
+      <dt>수납 크기</dt><dd>{{ tent_spec.storage | escape }}</dd>
+    </dl>
+    {%- for note in tent_spec.notes -%}<p>{{ note | escape }}</p>{%- endfor -%}
+    <p class="hny-tent-spec-sources">규격 자료 확인: {{ site.data.tent_comparison.specificationsCheckedAt | escape }}. 가격·재고 확인일은 가격란에 따로 표시합니다.<br>
+      {%- for source in tent_spec.sources -%}
+      <a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }}</a>{% unless forloop.last %} · {% endunless %}
+      {%- endfor -%}
+    </p>
+  </details>
+</div>
+{%- endif -%}

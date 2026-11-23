@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "specificationsCheckedAt": "2026-11-23",
+  "options": {
+    "car_tent-0520cb48d0b8": {
+      "model": "아이두젠 차박캠프 TC L",
+      "variant": "L · 브라운",
+      "use": "트렁크 안에 설치하는 이너 텐트",
+      "dimensions": "본체 약 200 × 130 × 65~83(H)cm",
+      "space": "좌석을 접은 바닥 길이 200cm·폭 130cm와 실내 높이를 대조하세요. 바퀴 덮개와 접힌 좌석 때문에 좁아지는 구간도 재야 합니다.",
+      "docking": "폴대를 조립한 뒤 차 안에 배치합니다. 차량 뒤 지면에 붙이는 도킹쉘터와 용도가 다릅니다.",
+      "vehicleFit": "외부 도킹 높이는 해당 없음. 실제 바닥·천장 형태와 여유 공간을 확인해야 하며, 치수만으로 차종별 설치를 보장하지 않습니다.",
+      "storage": "약 60 × 18 × 18cm",
+      "notes": ["M의 190 × 125cm 규격과 구분한 L 자료입니다. 제조사 상세 규격의 높이 65~83cm를 사용했습니다."],
+      "sources": [
+        {"label": "아이두젠 TC L 상품 자료", "url": "https://idoogen.com/product/아이두젠-차박캠프-suv-차량-트렁크-tc-카텐트-l브라운/746/category/159/display/1/"},
+        {"label": "제조사 L 치수 도면", "url": "https://gi.esmplus.com/idoogen1/tent/200518_chabakcamp_03.jpg"}
+      ]
+    },
+    "car_tent-975633047987": {
+      "model": "아이두젠 모빌리티 BASIC M",
+      "variant": "BASIC 기본형 · M · 웜그레이",
+      "use": "열린 트렁크에 씌우는 꼬리텐트",
+      "dimensions": "M 설치 표기 약 128 × 95 × 150(H)cm",
+      "space": "제조사 측면도 기준 A 128·B 95·C 150cm, 전면 펼침 부분 D 125cm입니다. 차량 포함 전체 자리나 후면 허용 폭을 나타내는 수치는 아닙니다.",
+      "docking": "열린 트렁크를 덮고 내장 자석으로 밀착한 뒤 고무 스트랩·후크를 타이어 휠에 고정합니다.",
+      "vehicleFit": "연결 가능한 차량 후면 폭·높이의 수치 범위는 미확인입니다. M 옵션과 차종·연식, 열린 문 높이를 판매자에게 함께 확인하세요.",
+      "storage": "약 50 × 24 × 14cm",
+      "notes": ["업라이트 폴대와 익스텐션 월은 별도 구매입니다. BASIC+ 우레탄형의 창 구성과 섞지 않았습니다.", "품절 여부와 금액은 기존 가격란의 확인 기록을 따릅니다."],
+      "sources": [
+        {"label": "아이두젠 BASIC M 상품 자료", "url": "https://idoogen.com/product/아이두젠-모빌리티-basic-차박-텐트-쉘터-도킹-스텔스-꼬리-트렁크-카텐트-m-웜그레이/978/"},
+        {"label": "제조사 M 치수 도면", "url": "https://ai.esmplus.com/pure-slv/tent/Mobility_BASIC_10.jpg"},
+        {"label": "제조사 설치 순서", "url": "https://ai.esmplus.com/pure-slv/tent/Mobility_BASIC_24.jpg"}
+      ]
+    },
+    "car_tent-1c994e1df4af": {
+      "model": "아이니 초간단꼬리텐트",
+      "variant": "카키1 · 모기방지망+창",
+      "use": "차량 뒤에 연결하는 원터치 꼬리텐트",
+      "dimensions": "판매자 도면의 후면 본체 폭 150cm·높이 200cm",
+      "space": "본체 깊이와 고정줄까지 포함한 필요 공간은 미확인입니다. 폭·높이 두 값만으로 캠핑장 자리의 적합 여부를 판단하지 마세요.",
+      "docking": "원터치로 펼친 본체를 차량 후면에 연결하며 판매 자료는 탄력 도킹·높낮이 조절 방식으로 설명합니다. 고정부의 상세 수치는 미확인입니다.",
+      "vehicleFit": "150cm·200cm는 본체 도면 치수입니다. 차량 후면 허용 폭·높이 범위는 미확인이며, 차종 호환을 보장하는 값이 아닙니다.",
+      "storage": "접는 방식은 안내되지만 수납 치수는 미확인",
+      "notes": ["카키2는 매트가 추가된 다른 구성입니다. 여기서는 가격 근거의 카키1만 비교합니다.", "쿠팡 버튼은 검색 결과 경로입니다. 동일 모델·색상·구성인지 도착 화면에서 확인하세요."],
+      "sources": [
+        {"label": "텐바이텐 아이니 판매 자료", "url": "https://www.10x10.co.kr/shopping/category_prd.asp?itemid=4290884"},
+        {"label": "판매자 옵션·치수 도면", "url": "https://ainilove.hgodo.com/products/1391.jpg"}
+      ]
+    },
+    "car_tent-7581c02d25c8": {
+      "model": "아이두젠 모빌리티 X 에코",
+      "variant": "초코브라운 · 텐트 단품",
+      "use": "차량 뒤 거실형 도킹쉘터",
+      "dimensions": "본체 설치 표기 약 440 × 330 × 205(H)cm",
+      "space": "440cm는 도킹부를 포함한 제조사 본체 도면의 길이입니다. 범퍼 뒤 필요 거리로 그대로 대입하지 말고 연결부 겹침·문 전개·팩과 고정줄 자리를 따로 확인하세요.",
+      "docking": "폴대를 조립한 쉘터를 차량 후면에 연결합니다. 도킹부는 탄력 조절 방식이며, 독립 쉘터로도 사용하는 구성입니다.",
+      "vehicleFit": "제조사는 도킹 높이의 참고 예시를 175·185·200cm로 제시합니다. 모든 높이의 연속 허용 범위나 차종 호환 보장은 아니며, 허용 폭은 미확인입니다.",
+      "storage": "약 80 × 34 × 34cm",
+      "notes": ["프론트월·TPU 패널 패키지는 추가 구성입니다. 기본 텐트 가격에 포함된 것으로 해석하지 않습니다.", "제조사는 대형 RV·루프박스 등 일부 조합에서 지면과 약 5~7cm 틈이 생길 수 있다고 안내합니다."],
+      "sources": [
+        {"label": "아이두젠 X 에코 상품 자료", "url": "https://idoogen.com/product/아이두젠-모빌리티-x-에코-도킹-카-쉘터-차량용-차박텐트-초코브라운/3844/"},
+        {"label": "제조사 본체·수납 도면", "url": "https://idoogen.com/img/outdoor/mobility_x_eco_10.jpg"},
+        {"label": "제조사 도킹 높이 안내", "url": "https://idoogen.com/img/outdoor/mobility_x_eco_27.jpg"}
+      ]
+    },
+    "car_tent-457e52f11ab3": {
+      "model": "스노우아울 르바디 카 텐트",
+      "variant": "블랙 / 쿠팡 표기 올블랙",
+      "use": "차량 뒤 거실형 텐트·독립 쉘터",
+      "dimensions": "본체 약 240 × 240 × 200(H)cm",
+      "space": "본체 바닥은 240 × 240cm로 안내됩니다. 차량 연결부와 고정줄까지 포함한 전체 설치 면적은 별도 확인이 필요합니다.",
+      "docking": "폴대를 조립하고 트렁크 위로 연결 슬리브를 덮은 뒤 슬리브의 웨빙 6개를 차량에 고정합니다. 독립 쉘터로도 사용하는 모델입니다.",
+      "vehicleFit": "차량 후면 허용 폭·높이 범위는 미확인입니다. 본체 높이 200cm를 연결 가능한 차량 높이로 해석하지 마세요.",
+      "storage": "약 73 × 23 × 23cm",
+      "notes": ["판매자 상품정보의 mm를 cm로 환산했습니다. 본체·레인플라이·폴대·웨빙 등 구성은 선택한 판매 옵션에서 다시 확인하세요.", "판매자는 스타렉스와 대형 유틸리티 차량은 슬리브 결합이 어려울 수 있다고 안내합니다. 다른 차량의 장착을 보장하는 뜻은 아닙니다."],
+      "sources": [
+        {"label": "텐바이텐 르바디 판매 자료", "url": "https://www.10x10.co.kr/shopping/category_prd.asp?itemid=3288356"},
+        {"label": "스노우아울 판매자 규격 고시", "url": "https://store.ohou.se/goods/936457"},
+        {"label": "판매자 본체 바닥 치수", "url": "https://ai.esmplus.com/newt0627/SnowOwl/cartent/le_body/le_body_14.jpg"},
+        {"label": "판매자 차량 연결 순서", "url": "https://ai.esmplus.com/newt0627/SnowOwl/cartent/le_body/le_body_15.jpg"}
+      ]
+    }
+  }
+}

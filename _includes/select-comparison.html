@@ -1,0 +1,9 @@
+{% comment %}Resolve only a published canonical post. Selection never changes publication dates.{% endcomment %}
+{% assign selected_post = nil %}
+{% assign selected_path = include.url | remove: site.url | url_decode %}
+{% for selection_candidate in site.posts %}
+  {% assign selection_candidate_path = selection_candidate.url | url_decode %}
+  {% if selection_candidate.canonical_url == nil and selection_candidate_path == selected_path %}
+    {% assign selected_post = selection_candidate %}{% break %}
+  {% endif %}
+{% endfor %}

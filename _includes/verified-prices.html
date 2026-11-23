@@ -16,6 +16,7 @@
     <tbody>{% for offer in offer_check.options %}
       {% if page.purchase_path_id %}
       <tr><th scope="row">{{ offer.name | escape }}<small>{{ offer.merchant | escape }} · {{ offer.variant | escape }}</small>
+        {% if page.tent_spec_comparison %}{% include tent-option-specs.html option_id=offer.purchaseOptionId %}{% endif %}
         {% if offer.affiliate %}<a class="hny-option-link" data-placement="comparison_option" data-option-id="{{ offer.purchaseOptionId | escape }}" href="{{ offer.url | escape }}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 이 옵션 확인</a>
         {% else %}
           {% assign purchase_catalog = site.data.purchase_links[price_file] %}

@@ -1,20 +1,18 @@
-{% if page.editorial_hub %}
 {% assign current_path = page.canonical_url | default: page.url | remove: site.url | url_decode %}
-{% assign guide_count = 0 %}
-{% capture related_guides %}
-{% for guide in site.data.buying_guides %}
-  {% assign guide_path = guide.url | url_decode %}
-  {% if guide.hub == page.editorial_hub and guide_path != current_path and guide_count < 3 %}
-  <li><a href="{{ guide.url | relative_url }}">{{ guide.intent }}</a></li>
-  {% assign guide_count = guide_count | plus: 1 %}
-  {% endif %}
-{% endfor %}
-{% endcapture %}
-{% if guide_count > 0 %}
-<section class="hny-reading-related" aria-labelledby="related-buying-questions">
-  <h2 id="related-buying-questions">이런 구매 질문도 확인해 보세요</h2>
-  <ul>{{ related_guides }}</ul>
-  <a class="hny-section-link" href="{{ site.baseurl }}/guides/{{ page.editorial_hub }}/">관련 구매 가이드 모두 보기 <span aria-hidden="true">→</span></a>
+{% assign question_links = site.data.featured_comparisons.related | where: 'url', current_path | first %}
+{% if question_links or page.editorial_hub %}
+<section class="hny-reading-related" aria-labelledby="related-buying-questions" data-placement="related_buying_questions">
+  <h2 id="related-buying-questions">다음 선택에 도움이 되는 구매 질문</h2>
+  <ul>
+    {% if question_links %}
+      {% for related_question in question_links.links %}
+      {% assign related_question_path = related_question.url | split: '#' | first | url_decode %}
+      {% unless related_question_path == current_path %}<li><a href="{{ related_question.url | relative_url }}" data-placement="related_buying_questions">{{ related_question.label }}</a></li>{% endunless %}
+      {% endfor %}
+    {% else %}
+      <li><a href="{{ site.baseurl }}/guides/{{ page.editorial_hub }}/" data-placement="related_buying_questions">구매 옵션과 비교 기준을 확인하는 순서</a></li>
+      <li><a href="{{ '/methodology/' | relative_url }}" data-placement="related_buying_questions">자료의 출처와 확인 범위를 읽는 방법</a></li>
+    {% endif %}
+  </ul>
 </section>
-{% endif %}
 {% endif %}

@@ -1,0 +1,19 @@
+{% assign dates_post = include.post %}
+{% assign original_day = dates_post.date | date: '%Y-%m-%d' %}
+{% assign modified_day = dates_post.last_modified_at | date: '%Y-%m-%d' %}
+<div class="hny-card-dates">
+  {% if dates_post.price_checked_at %}
+  <span>가격 자료 <time datetime="{{ dates_post.price_checked_at | date: '%Y-%m-%d' }}">{{ dates_post.price_checked_at | date: '%Y.%m.%d' }}</time></span>
+  {% endif %}
+  {% if dates_post.price_options_checked_at %}
+  <span>일부 옵션 가격 <time datetime="{{ dates_post.price_options_checked_at | date: '%Y-%m-%d' }}">{{ dates_post.price_options_checked_at | date: '%Y.%m.%d' }}</time>{% if dates_post.price_verified_count and dates_post.price_option_count %} · {{ dates_post.price_verified_count }}/{{ dates_post.price_option_count }}개{% endif %}</span>
+  {% endif %}
+  {% assign card_source_day = dates_post.source_checked_at | default: include.selection.source_checked_at %}
+  {% if card_source_day %}
+  <span>{{ include.selection.source_scope | default: '규격 출처' }} <time datetime="{{ card_source_day | date: '%Y-%m-%d' }}">{{ card_source_day | date: '%Y.%m.%d' }}</time></span>
+  {% endif %}
+  {% if dates_post.last_modified_at and modified_day != original_day %}
+  <span>글 수정 <time datetime="{{ modified_day }}">{{ dates_post.last_modified_at | date: '%Y.%m.%d' }}</time></span>
+  {% endif %}
+  <span>원문 <time datetime="{{ original_day }}">{{ dates_post.date | date: '%Y.%m.%d' }}</time></span>
+</div>

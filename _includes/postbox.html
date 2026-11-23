@@ -1,16 +1,24 @@
-{% assign card_url = post.canonical_url | default: post.url %}
-<article class="blog-grid-item">
+{% assign card_post = include.post | default: post %}
+{% assign card_url = card_post.canonical_url | default: card_post.url %}
+{% assign card_path = card_url | remove: site.url | url_decode %}
+{% assign card_selection = include.selection %}
+{% unless card_selection %}{% assign card_selection = site.data.featured_comparisons.items | where: 'url', card_path | first %}{% endunless %}
+{% assign card_placement = include.placement | default: 'comparison_card' %}
+<article class="blog-grid-item" data-comparison-path="{{ card_path }}" data-placement="{{ card_placement }}">
   <div class="card h-100 hny-post-card">
-    {% if post.image %}
-    <a class="maxthumb" href="{{ card_url }}" tabindex="-1" aria-hidden="true">
-      <img class="img-thumb" loading="lazy" decoding="async" width="400" height="400" src="{% if post.image contains '://' %}{{ post.image }}{% else %}{{ site.baseurl }}/{{ post.image }}{% endif %}" alt="">
+    {% if card_post.image %}
+    <a class="maxthumb" href="{{ card_url }}" tabindex="-1" aria-hidden="true" data-placement="{{ card_placement }}">
+      <img class="img-thumb" loading="lazy" decoding="async" width="400" height="400" src="{% if card_post.image contains '://' %}{{ card_post.image }}{% else %}{{ site.baseurl }}/{{ card_post.image }}{% endif %}" alt="">
     </a>
     {% endif %}
     <div class="card-body">
-      {% if post.categories.first %}<p class="hny-card-category">{{ post.categories.first }}</p>{% endif %}
-      <h3 class="card-title"><a href="{{ card_url }}">{{ post.title }}</a></h3>
-      <p class="card-text">{{ post.description | default: post.excerpt | strip_html | truncate:110 }}</p>
+      {% if card_post.categories.first %}<p class="hny-card-category">{{ card_post.categories.first }}</p>{% endif %}
+      <h3 class="card-title"><a href="{{ card_url }}" data-placement="{{ card_placement }}">{% if include.selection %}{{ include.selection.question }}{% else %}{{ card_post.title }}{% endif %}</a></h3>
+      <p class="card-text">{% if include.selection %}{{ include.selection.selection_note }}{% else %}{{ card_post.description | default: card_post.excerpt | strip_html | truncate:110 }}{% endif %}</p>
     </div>
-    <div class="card-footer"><span>작성 <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time></span><span aria-hidden="true">비교 보기 →</span></div>
+    <div class="card-footer">
+      {% include comparison-dates.html post=card_post selection=card_selection %}
+      <span class="hny-card-read" aria-hidden="true">비교 보기 →</span>
+    </div>
   </div>
 </article>

@@ -1,0 +1,111 @@
+{
+  "checked_at": "2026-11-23",
+  "dimension_unit": "cm",
+  "dimension_order": "폭 × 깊이 × 높이",
+  "scope": "제조사 일본 사양의 모델별 치수 비교. 국내 판매 옵션·가격·재고·항공사 승인 여부를 확인한 표가 아닙니다.",
+  "models": [
+    {
+      "id": "richell-fine-dd-m-156205",
+      "name": "리첼 캠핑캐리 파인 더블도어 M",
+      "variant": "브라운 · 156205 · JAN 4945680562058",
+      "outer_cm": [
+        40.5,
+        55.5,
+        37.5
+      ],
+      "inner_cm": [
+        36,
+        54,
+        34
+      ],
+      "front_removed_cm": [
+        36,
+        31
+      ],
+      "front_open_cm": [
+        33,
+        31
+      ],
+      "top_open_cm": [
+        24,
+        33
+      ],
+      "weight_kg": 2.4,
+      "note": "구형 파인 모델. 파인R의 수치를 적용하지 않았습니다. 공식몰에 재고 소진 판매 안내가 있어 현재 판매 여부는 별도 확인하세요.",
+      "sources": [
+        {
+          "label": "리첼 제조사 규격 · 156205 브라운",
+          "url": "https://www.richell.co.jp/products/pet/item/?sid=156190"
+        },
+        {
+          "label": "파인 더블도어 M 공식몰 · 규격 대조",
+          "url": "https://www.richell-shop.jp/c/pet/156203"
+        }
+      ],
+      "manual": "https://www.richell.co.jp/corp/wp-content/uploads/2022/03/156190-1.pdf"
+    },
+    {
+      "id": "richell-r-dd-m-156281",
+      "name": "리첼 캠핑캐리R 더블도어 M",
+      "variant": "ES 화이트 · 156281 · JAN 4945680562812",
+      "outer_cm": [
+        36.5,
+        57,
+        36.5
+      ],
+      "inner_cm": [
+        33,
+        52.5,
+        32.5
+      ],
+      "front_removed_cm": [
+        28,
+        29.5
+      ],
+      "front_open_cm": null,
+      "top_open_cm": [
+        22,
+        33
+      ],
+      "weight_kg": 2.4,
+      "note": "공식 웹숍 ES 모델. ‘파인’·‘파인R’과 다른 제품입니다. 문을 붙인 상태의 입구 치수는 확인하지 못했습니다.",
+      "sources": [
+        {
+          "label": "리첼 공식몰 규격 · 156281 화이트",
+          "url": "https://www.richell-shop.jp/c/pet/156281"
+        }
+      ],
+      "manual": null
+    },
+    {
+      "id": "iris-atc-530-pink",
+      "name": "아이리스오야마 에어트래블 캐리 ATC-530",
+      "variant": "핑크 · ATC-530 · JAN 4967576593540",
+      "outer_cm": [
+        37.5,
+        53.5,
+        37
+      ],
+      "inner_cm": [
+        28,
+        45,
+        35
+      ],
+      "front_removed_cm": [
+        22.5,
+        29
+      ],
+      "front_open_cm": null,
+      "top_open_cm": null,
+      "weight_kg": 3,
+      "note": "제조사 mm 표기를 10으로 나눠 cm로 표시했습니다. 문을 붙인 입구와 상단 개구부 치수는 이 자료에서 확인하지 못했습니다.",
+      "sources": [
+        {
+          "label": "아이리스 제조사 규격 · ATC-530 핑크",
+          "url": "https://www.irisohyama.co.jp/products/pet-supplies-pet-food/pet-supplies/carry/air-travel-carry/"
+        }
+      ],
+      "manual": null
+    }
+  ]
+}

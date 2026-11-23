@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "selection_reviewed_at": "2026-11-23",
+  "selection_policy": "구매 질문에 대응하는 비교 자료·출처·미확인 범위가 있는 기존 정본을 편집 선정합니다. 원문 발행일이나 수정일을 상품 가격 확인일로 바꾸지 않습니다. 선정은 모든 상품의 검증·호환·품질·최저가 보증이 아닙니다.",
+  "items": [
+    {
+      "id": "shampoo",
+      "url": "/2026-01-샴푸/",
+      "category": "뷰티",
+      "question": "샴푸 한 병과 두 병, 100mL당 비용은 어떻게 다를까요?",
+      "selection_note": "본품 용량·병 수·판매처별 배송 조건을 함께 비교합니다.",
+      "category_order": 1,
+      "home_order": 1
+    },
+    {
+      "id": "tissue",
+      "url": "/2026-06-화장지/",
+      "category": "생활",
+      "question": "화장지 롤 길이와 묶음이 다르면 무엇을 비교할까요?",
+      "selection_note": "겹수·총길이를 맞춰 10m당 비용을 확인합니다.",
+      "category_order": 1,
+      "home_order": 2
+    },
+    {
+      "id": "cereal",
+      "url": "/2026-06-시리얼/",
+      "category": "식품",
+      "question": "봉지·컵 시리얼을 한 끼 비용으로 비교하려면?",
+      "selection_note": "구성별 총중량과 실제 먹는 양을 나눠 봅니다.",
+      "category_order": 1,
+      "home_order": 3
+    },
+    {
+      "id": "ramen",
+      "url": "/2026-06-라면/",
+      "category": "식품",
+      "question": "봉지·컵 라면 묶음은 한 개당 얼마일까요?",
+      "selection_note": "포장 형태와 중량, 판매처별 가격 조건을 구분합니다.",
+      "category_order": 2,
+      "home_order": 4
+    },
+    {
+      "id": "portable_ssd_usb",
+      "url": "/외장-ssd-usb-속도/",
+      "category": "디지털",
+      "question": "10Gbps·20Gbps SSD, 내 노트북에 맞는 것은?",
+      "selection_note": "제조사 규격과 포트·케이블 조건을 확인합니다. 실측 속도 비교는 아닙니다.",
+      "category_order": 1,
+      "home_order": 5
+    },
+    {
+      "id": "double_sleeping_bag",
+      "url": "/차박용-2인-침낭/",
+      "category": "레저",
+      "question": "2인 침낭이 접은 뒷좌석 바닥에 맞을까요?",
+      "selection_note": "취침·수납 치수를 바닥 실측값과 비교합니다. 차량별 장착을 보증하지 않습니다.",
+      "category_order": 2,
+      "home_order": 6,
+      "source_checked_at": "2026-11-04",
+      "source_scope": "취침·수납 규격 자료",
+      "source_basis": "본문 자료 확인 문단에 규격 확인일과 제조사 도면·카탈로그 링크가 명시됨"
+    },
+    {
+      "id": "storage",
+      "url": "/2026-01-외장하드/",
+      "category": "디지털",
+      "question": "HDD·SSD·아이폰 메모리, 백업 용도에 맞는 것은?",
+      "selection_note": "서로 다른 저장장치의 용량·연결 방식·사용 조건을 구분합니다.",
+      "category_order": 2
+    },
+    {
+      "id": "water",
+      "url": "/2026-06-생수/",
+      "category": "식품",
+      "question": "330mL와 1L 생수 묶음은 같은 기준으로 얼마일까요?",
+      "selection_note": "한 병 용량과 총 병 수로 수집 가격의 단가를 계산합니다. 배송비는 별도 확인합니다.",
+      "category_order": 3
+    },
+    {
+      "id": "car_tent",
+      "url": "/2026-01-차박텐트/",
+      "category": "레저",
+      "question": "차박텐트를 고르기 전에 차와 설치 공간의 어디를 재야 할까요?",
+      "selection_note": "도킹 방식·설치 치수와 확인되지 않은 차량 호환 조건을 구분합니다.",
+      "category_order": 1
+    },
+    {
+      "id": "wipes",
+      "url": "/2026-10-물걸레청소포/",
+      "category": "생활",
+      "question": "밀대 규격에 맞는 청소포, 한 장당 비용은?",
+      "selection_note": "청소포 치수와 매수·팩 수의 확인 범위를 비교합니다.",
+      "category_order": 2
+    },
+    {
+      "id": "seaweed",
+      "url": "/2026-10-조미김/",
+      "category": "식품",
+      "question": "도시락김과 식탁김의 봉수·중량은 어떻게 다를까요?",
+      "selection_note": "포장 편의와 100g당 수집 가격을 따로 비교합니다.",
+      "category_order": 4
+    },
+    {
+      "id": "diffuser",
+      "url": "/2026-07-디퓨저/",
+      "category": "리빙",
+      "question": "디퓨저 선물 세트와 대용량 묶음을 어떻게 비교할까요?",
+      "selection_note": "향 옵션·용량·병 수를 확인하고 단가를 계산합니다.",
+      "category_order": 1
+    },
+    {
+      "id": "cases",
+      "url": "/2026-06-폰케이스/",
+      "category": "디지털",
+      "question": "내 휴대폰 기종에 맞는 케이스 옵션을 확인하려면?",
+      "selection_note": "기종 표기와 카드 수납·맥세이프 표기를 구분합니다.",
+      "category_order": 3
+    },
+    {
+      "id": "batteries",
+      "url": "/2026-09-건전지/",
+      "category": "생활",
+      "question": "AA·AAA 건전지 묶음은 무엇부터 확인할까요?",
+      "selection_note": "기기 규격과 총 수량을 먼저 맞춰 비교합니다.",
+      "category_order": 3
+    }
+  ],
+  "related": [
+    {
+      "url": "/2026-01-샴푸/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "배송비·쿠폰을 반영한 내 샴푸 옵션의 단가 계산"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "한 병·리필·묶음의 총량을 같은 기준으로 맞추기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-06-화장지/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "길이·롤 수·팩 수로 내가 살 화장지의 단가 계산"
+        },
+        {
+          "url": "/2026-10-물걸레청소포/",
+          "label": "장수로 파는 청소포는 규격과 매수를 어떻게 비교할까?"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "묶음과 단위가 다른 생활용품 비교 순서"
+        }
+      ]
+    },
+    {
+      "url": "/2026-06-시리얼/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "내가 먹는 g으로 시리얼 한 끼 비용 계산"
+        },
+        {
+          "url": "/2026-06-라면/",
+          "label": "봉지·컵처럼 포장 형태가 다른 식품은 어떻게 비교할까?"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "중량·개수·묶음을 같은 분모로 맞추기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-06-라면/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "봉지 수와 결제액으로 개당 비용 계산"
+        },
+        {
+          "url": "/2026-06-시리얼/",
+          "label": "컵·봉지 구성과 한 끼 양을 따로 비교하는 방법"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "혼합 세트의 총 수량과 중량 확인하기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-06-생수/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "병 용량·병 수와 배송비로 생수 단가 계산"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "mL·L를 맞추고 묶음의 총 용량 확인하기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-01-외장하드/",
+      "links": [
+        {
+          "url": "/외장-ssd-usb-속도/",
+          "label": "SSD를 골랐다면 USB 포트·케이블 속도 확인"
+        },
+        {
+          "url": "/guides/device/",
+          "label": "저장장치의 연결 규격과 선택 옵션 확인 순서"
+        }
+      ]
+    },
+    {
+      "url": "/외장-ssd-usb-속도/",
+      "links": [
+        {
+          "url": "/2026-01-외장하드/",
+          "label": "사진 백업에는 HDD·SSD·아이폰 메모리 중 무엇이 필요할까?"
+        },
+        {
+          "url": "/guides/device/",
+          "label": "커넥터 모양과 연결 규격을 구분하는 방법"
+        }
+      ]
+    },
+    {
+      "url": "/2026-06-폰케이스/",
+      "links": [
+        {
+          "url": "/guides/device/",
+          "label": "정확한 기종·세대·기능 옵션을 확인하는 순서"
+        },
+        {
+          "url": "/methodology/",
+          "label": "판매자 표기와 실제 검증 범위를 구분하는 기준"
+        }
+      ]
+    },
+    {
+      "url": "/2026-09-건전지/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "혼합 묶음의 총 개수와 개당 가격 계산"
+        },
+        {
+          "url": "/guides/device/",
+          "label": "기기에 맞는 규격부터 확인하기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-10-조미김/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "봉당 중량과 봉수로 100g당 가격 계산"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "작은 개별 포장과 큰 묶음 비교하기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-10-물걸레청소포/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "매수·팩 수와 결제액으로 한 장당 비용 계산"
+        },
+        {
+          "url": "/2026-06-화장지/",
+          "label": "길이로 비교하는 롤화장지는 분모가 어떻게 다를까?"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "매·m·개 단위를 섞지 않고 비교하기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-07-디퓨저/",
+      "links": [
+        {
+          "url": "/tools/unit-price/",
+          "label": "병 수와 용량으로 디퓨저 세트 단가 계산"
+        },
+        {
+          "url": "/guides/unit/",
+          "label": "선물 구성과 내용물 총량을 분리해 비교하기"
+        }
+      ]
+    },
+    {
+      "url": "/2026-01-차박텐트/",
+      "links": [
+        {
+          "url": "/차박용-2인-침낭/",
+          "label": "차 안에서 잘 때 2인 침낭의 폭·길이 비교"
+        },
+        {
+          "url": "/tools/camping-fit/",
+          "label": "직접 잰 차 바닥과 침낭 치수 비교"
+        },
+        {
+          "url": "/guides/camping/",
+          "label": "텐트·침낭을 고르기 전 측정할 공간"
+        }
+      ]
+    },
+    {
+      "url": "/차박용-2인-침낭/",
+      "links": [
+        {
+          "url": "/2026-01-차박텐트/",
+          "label": "차량 뒤 텐트를 연결할 때 도킹 방식과 설치 공간 확인"
+        },
+        {
+          "url": "/tools/camping-fit/",
+          "label": "실측한 차 바닥과 침낭의 폭·길이 비교"
+        },
+        {
+          "url": "/guides/camping/",
+          "label": "차박 장비의 치수를 확인하는 순서"
+        }
+      ]
+    }
+  ]
+}

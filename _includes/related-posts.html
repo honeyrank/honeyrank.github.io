@@ -1,27 +1,38 @@
-{% unless page.categories == empty or page.editorial_hub %}
-{% assign current_path = page.canonical_url | default: page.url | remove: site.url %}
+{% assign current_path = page.canonical_url | default: page.url | remove: site.url | url_decode %}
+{% assign question_links = site.data.featured_comparisons.related | where: 'url', current_path | first %}
+{% unless page.categories == empty or page.editorial_hub or question_links %}
 {% assign maxRelatedCounter = 0 %}
+{% assign related_selected_paths = '|' %}
+{% assign related_category = page.categories | first %}
+{% assign category_selections = site.data.featured_comparisons.items | where: 'category', related_category | sort: 'category_order' %}
 {% capture related_cards %}
-  {% for post in site.posts %}
-    {% if post.url != current_path and post.canonical_url == nil %}
-      {% assign isRelated = false %}
-      {% for category in post.categories %}
-        {% if page.categories contains category %}{% assign isRelated = true %}{% endif %}
-      {% endfor %}
-      {% if isRelated %}
-        {% include postbox.html %}
+  {% for featured in category_selections %}
+    {% if featured.url != current_path and maxRelatedCounter < 3 %}
+      {% include select-comparison.html url=featured.url %}
+      {% if selected_post %}
+        {% include postbox.html post=selected_post selection=featured placement='related_comparison_card' %}
+        {% assign related_selected_paths = related_selected_paths | append: featured.url | append: '|' %}
         {% assign maxRelatedCounter = maxRelatedCounter | plus: 1 %}
-        {% if maxRelatedCounter >= 3 %}{% break %}{% endif %}
       {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% for post in site.posts %}
+    {% assign fallback_path = post.url | url_decode %}
+    {% assign fallback_token = fallback_path | prepend: '|' | append: '|' %}
+    {% if maxRelatedCounter < 3 and fallback_path != current_path and post.canonical_url == nil %}
+      {% if post.categories contains related_category %}{% unless related_selected_paths contains fallback_token %}
+        {% include postbox.html placement='related_comparison_card' %}
+        {% assign related_selected_paths = related_selected_paths | append: fallback_path | append: '|' %}
+        {% assign maxRelatedCounter = maxRelatedCounter | plus: 1 %}
+      {% endunless %}{% endif %}
     {% endif %}
   {% endfor %}
 {% endcapture %}
 {% if maxRelatedCounter > 0 %}
-<section class="related-posts hny-reading-related" aria-labelledby="related-comparisons">
+<section class="related-posts hny-reading-related" aria-labelledby="related-comparisons" data-placement="related_comparisons">
   <div class="hny-reading-section-heading">
     <h2 id="related-comparisons">함께 볼 상품 비교</h2>
-    {% assign related_category = page.categories | first %}
-    <a class="hny-section-link" href="{{ site.baseurl }}/category/{{ related_category }}/">{{ related_category }} 전체 보기 <span aria-hidden="true">→</span></a>
+    <a class="hny-section-link" href="{{ site.baseurl }}/category/{{ related_category }}/" data-placement="related_category">{{ related_category }} 전체 보기 <span aria-hidden="true">→</span></a>
   </div>
   <div class="blog-grid-container">{{ related_cards }}</div>
 </section>
