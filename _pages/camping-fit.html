@@ -6,7 +6,7 @@ description: "내 차의 평평한 바닥 폭·길이를 입력하고 제조사 
 discovery_page: true
 comments: false
 ---
-<link rel="stylesheet" href="/assets/css/camping-fit.css?v=20261105">
+<link rel="stylesheet" href="/assets/css/camping-fit.css?v=20261205">
 <div class="camping-fit">
 <p class="fit-breadcrumb"><a href="/guides/">구매 가이드</a> / <a href="/guides/camping/">차박 공간·규격</a></p>
 <p class="fit-lead">차종 이름 대신, 실제로 잠잘 바닥을 재서 비교하세요.</p>
@@ -32,7 +32,14 @@ comments: false
 </div>
 <section id="fit-results" class="fit-results" aria-live="polite" tabindex="-1"><h2>비교 결과</h2><p>치수를 입력하고 비교 버튼을 누르면 각 침낭에 필요한 폭과 길이를 보여줍니다.</p></section>
 <div class="fit-actions fit-output-actions"><button type="button" id="fit-share">입력 치수로 비교 주소 만들기</button><button type="button" id="fit-print">체크리스트·결과 인쇄</button></div>
-<div id="fit-share-box" hidden><label for="fit-share-url">공유할 주소</label><input id="fit-share-url" type="text" readonly><p class="fit-help">폭·길이·여유 숫자만 주소에 포함됩니다. 주소를 받는 사람도 이 값을 볼 수 있습니다. 복사해서 원하는 곳에 직접 공유하세요.</p></div>
+<div id="fit-share-box" hidden>
+<label for="fit-share-channel">공유 채널</label>
+<select id="fit-share-channel">
+{% for channel in site.data.share_channels %}<option value="{{ channel.source }}" data-medium="{{ channel.medium }}">{{ channel.label }}</option>{% endfor %}
+</select>
+<label for="fit-share-url">공유할 주소</label><input id="fit-share-url" type="text" readonly>
+<p class="fit-help">주소에는 공유 채널과 입력한 폭·길이·여유가 담깁니다. 받는 사람도 치수를 볼 수 있습니다.</p>
+</div>
 <p id="fit-action-status" role="status" class="fit-help"></p>
 <noscript><p class="fit-limit">자동 계산에는 자바스크립트가 필요합니다. 아래 표에서 제품 폭·길이에 원하는 여유를 각각 더한 뒤 내 차의 치수와 비교할 수 있습니다.</p></noscript>
 <section class="fit-reference"><h2>계산에 쓰는 제조사 표기</h2><p>규격 확인일 {{ site.data.camping_fit.checkedAt }}. {{ site.data.camping_fit.measurementBasis }}입니다. 가격·재고·현재 판매 옵션은 별도로 확인해야 합니다.</p>
@@ -46,4 +53,5 @@ comments: false
 <p><a href="/2026-01-차박텐트/#gear-comparison">차박텐트의 도킹 방식·설치 공간 비교</a> · <a href="/guides/camping/">차박 구매 순서로 돌아가기</a></p></section>
 </div>
 <script id="camping-fit-data" type="application/json">{{ site.data.camping_fit | jsonify }}</script>
-<script src="/assets/js/camping-fit.js?v=20261105" defer></script>
+<script src="/assets/js/share-links.js?v=20261205" defer></script>
+<script src="/assets/js/camping-fit.js?v=20261205" defer></script>

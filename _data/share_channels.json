@@ -1,0 +1,11 @@
+[
+  {"source":"shared_link","medium":"share","label":"채널 미지정"},
+  {"source":"kakao","medium":"messaging","label":"카카오톡"},
+  {"source":"newsletter","medium":"email","label":"뉴스레터"},
+  {"source":"email","medium":"email","label":"이메일"},
+  {"source":"geeknews","medium":"community","label":"GeekNews"},
+  {"source":"disquiet","medium":"community","label":"디스콰이엇"},
+  {"source":"facebook","medium":"social","label":"Facebook"},
+  {"source":"linkedin","medium":"social","label":"LinkedIn"},
+  {"source":"x","medium":"social","label":"X"}
+]

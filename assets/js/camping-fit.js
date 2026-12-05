@@ -65,6 +65,7 @@
   var actionStatus = document.getElementById('fit-action-status');
   var shareBox = document.getElementById('fit-share-box');
   var shareUrl = document.getElementById('fit-share-url');
+  var shareChannel = document.getElementById('fit-share-channel');
   var save = document.getElementById('fit-save');
   var data;
   try { data = JSON.parse(document.getElementById('camping-fit-data').textContent); }
@@ -156,15 +157,24 @@
       result.focus({preventScroll: true});
     } catch (err) { resetResult('입력을 확인한 뒤 다시 비교해 주세요.'); error.textContent = err.message; }
   });
-  document.getElementById('fit-share').addEventListener('click', function () {
+  function showShareAddress(selectAddress) {
     error.textContent = ''; actionStatus.textContent = '';
     try {
       var hash = makeShareHash(readForm());
-      shareUrl.value = window.location.origin + window.location.pathname + hash;
-      shareBox.hidden = false; shareUrl.focus(); shareUrl.select();
-      actionStatus.textContent = '치수만 포함한 주소를 만들었습니다. 선택된 주소를 복사해 공유하세요.';
-      track('tool_share');
-    } catch (err) { shareBox.hidden = true; error.textContent = err.message; }
+      var channel = shareChannel.selectedOptions[0];
+      shareUrl.value = window.hnyShareUrl(window.location.pathname + hash,
+        {source: channel.value, medium: channel.dataset.medium}, 'camping_fit_share');
+      shareBox.hidden = false;
+      if (selectAddress) { shareUrl.focus(); shareUrl.select(); }
+      actionStatus.textContent = '선택된 주소를 복사해 공유하세요.';
+      return true;
+    } catch (err) { shareBox.hidden = true; error.textContent = err.message; return false; }
+  }
+  document.getElementById('fit-share').addEventListener('click', function () {
+    if (showShareAddress(true)) track('tool_share');
+  });
+  shareChannel.addEventListener('change', function () {
+    if (!shareBox.hidden) showShareAddress(false);
   });
   document.getElementById('fit-print').addEventListener('click', function () { window.print(); });
   form.addEventListener('reset', function (event) {
