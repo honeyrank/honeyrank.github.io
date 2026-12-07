@@ -87,9 +87,9 @@
 .hny-verified-prices tbody th small { display: block; font-weight: 400; color: var(--hny-text-soft); margin-top: 3px; }
 
 /* Affiliate purchase actions are distinct from independent price citations. */
-[data-comparison-id] .hny-option-link { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 7px 10px; margin-top: 7px; background: var(--hny-brand); color: var(--hny-bg); border: 1px solid var(--hny-brand); border-radius: 7px; line-height: 1.5; font-size: .9rem; font-weight: 700; text-decoration: none; white-space: normal; }
-[data-comparison-id] .hny-option-link:hover { text-decoration: underline; }
-[data-comparison-id] .hny-option-link:focus-visible { outline: 3px solid var(--hny-brand); outline-offset: 3px; }
+:is([data-comparison-id], .hny-verified-prices) .hny-option-link { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 7px 10px; margin-top: 7px; background: var(--hny-brand); color: var(--hny-bg); border: 1px solid var(--hny-brand); border-radius: 7px; line-height: 1.5; font-size: .9rem; font-weight: 700; text-decoration: none; white-space: normal; }
+:is([data-comparison-id], .hny-verified-prices) .hny-option-link:hover { text-decoration: underline; }
+:is([data-comparison-id], .hny-verified-prices) .hny-option-link:focus-visible { outline: 3px solid var(--hny-brand); outline-offset: 3px; }
 [data-comparison-id] .hny-price-source { display: inline-flex; align-items: center; min-height: 44px; color: var(--hny-text-soft); font-size: .82rem; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
 [data-comparison-id] .hny-price-source:focus-visible { outline: 3px solid var(--hny-brand); outline-offset: 3px; }
 [data-comparison-id] .hny-purchase-context { margin: 18px 0 10px; font-size: .92rem; line-height: 1.7; }

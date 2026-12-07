@@ -49,7 +49,7 @@
   function comparison(node) {
     var section = ancestor(node, '[data-comparison-id]');
     var name = attr(section, 'data-comparison-id');
-    if (!['shampoo', 'tissue', 'ramen', 'car_tent', 'coffee', 'cleanser'].includes(name)) return null;
+    if (!['shampoo', 'tissue', 'ramen', 'car_tent', 'coffee', 'cleanser', 'seller_prices'].includes(name)) return null;
     return { node: section, id: name, version: identifier(attr(section, 'data-content-version')) || 'ux-20261105' };
   }
   function trackComparisons() {
@@ -121,7 +121,9 @@
       window.gtag('event', 'guide_click', {destination_path: url.pathname, placement: placement, content_version: 'ux-20261105'});
       return;
     }
-    if (!/(^|\.)coupang\.com$/.test(url.hostname)) {
+    var affiliateLink = url.origin === 'https://link.coupang.com' && !url.username && !url.password &&
+      (url.pathname === '/re/AFFSDP' || /^\/a\/[A-Za-z0-9]+$/.test(url.pathname));
+    if (!affiliateLink) {
       var merchant = identifier(attr(a, 'data-merchant-id'));
       if (pilot && merchant && url.protocol === 'https:' && url.origin !== page.origin) {
         window.gtag('event', 'merchant_click', {

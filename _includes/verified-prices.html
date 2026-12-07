@@ -1,17 +1,19 @@
 {% assign price_file = page.path | split: '/' | last %}
 {% assign offer_check = site.data.verified_prices[price_file] %}
+{% assign reference_routes = site.data.purchase_links[price_file].referenceOptions %}
 {% if offer_check %}
   {% assign primary_date = page.price_checked_at | default: page.date | date: '%Y-%m-%d' %}
   {% if page.independent_price_guide %}
     {% assign primary_date = page.merchant_prices_reviewed_at | default: primary_date | date: '%Y-%m-%d' %}
   {% endif %}
   {% if offer_check.day > primary_date or offer_check.day == primary_date and page.independent_price_guide != true %}
-<section class="hny-verified-prices" aria-labelledby="verified-prices-title" data-placement="verified_price_comparison" data-checked-at="{{ offer_check.day }}">
+<section class="hny-verified-prices" aria-labelledby="verified-prices-title" data-placement="verified_price_comparison" data-checked-at="{{ offer_check.day }}"{% if reference_routes.size > 0 %} data-comparison-id="seller_prices" data-content-version="verified-purchases-20261207"{% endif %}>
   <h2 id="verified-prices-title"{% if page.purchase_path_id %} data-comparison-observer{% endif %}>판매처별 옵션과 가격</h2>
   {% if page.purchase_path_id %}<p>표의 금액은 각 판매처에서 확인한 날짜의 참고 가격입니다. 쿠팡에서 확인한 옵션은 별도 판매자·구성·조건을 표시했습니다. 검색 버튼은 상품명·구성을 넣은 검색 결과이며 판매자·옵션·가격·재고는 다를 수 있습니다. 구매 전에 다시 확인하세요. 원문은 각 상품의 가격 확인 근거에서 볼 수 있습니다.</p>{% else %}
   <p><time datetime="{{ offer_check.day }}">{{ offer_check.day | date: '%Y.%m.%d' }}</time>에 각 판매처에서 확인했습니다. 아래 금액은 표에 적힌 구성 기준이며 배송비와 회원 혜택은 결제 조건에 따라 달라집니다.</p>{% endif %}
   {% assign affiliate_offers = offer_check.options | where: 'affiliate', true %}
-  {% if affiliate_offers.size > 0 or page.purchase_path_id %}<p class="hny-price-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>{% endif %}
+  {% if reference_routes.size > 0 %}<p>쿠팡 버튼에서 상품 옵션을 확인할 수 있습니다. 표의 참고가는 각 행에 적힌 판매처 기준입니다. 쿠팡 판매자·가격·재고는 쿠팡에서 확인하세요.</p>{% endif %}
+  {% if affiliate_offers.size > 0 or page.purchase_path_id or reference_routes.size > 0 %}<p class="hny-price-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>{% endif %}
   <table><thead><tr><th scope="col">상품·판매 옵션</th><th scope="col">판매처 참고가</th></tr></thead>
     <tbody>{% for offer in offer_check.options %}
       {% if page.purchase_path_id %}
@@ -38,7 +40,22 @@
         {% if offer.basis %}<small>{{ offer.basis | escape }}</small>{% endif %}
       </th><td data-won="{{ offer.price }}">{{ offer.won | escape }}원<small class="hny-offer-state">{{ offer.day | date: '%Y.%m.%d' }} 표시가</small>{% if offer.stock.state == 'out_of_stock' %}<span class="hny-offer-state hny-offer-state--soldout">{{ offer.merchant | escape }} 품절</span>{% endif %}</td></tr>
       {% else %}
-      <tr><th scope="row"><a href="{{ offer.url | escape }}" rel="{% if offer.affiliate %}sponsored nofollow {% endif %}noopener" target="_blank">{{ offer.name | escape }}</a><small>{{ offer.merchant | escape }} · {{ offer.variant | escape }}</small></th><td data-won="{{ offer.price }}">{{ offer.won | escape }}원</td></tr>
+      <tr>
+        <th scope="row">{{ offer.name | escape }}<small>{{ offer.merchant | escape }} · {{ offer.variant | escape }}</small>
+          {% if offer.affiliate %}
+          <small><a class="hny-option-link" data-placement="verified_price_affiliate_option" href="{{ offer.url | escape }}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 옵션 확인</a></small>
+          {% else %}
+            {% assign reference_matches = reference_routes | where: 'sourceUrl', offer.url | where: 'sourceName', offer.name | where: 'sourceVariant', offer.variant %}
+            {% if reference_matches.size == 1 %}
+              {% assign reference_link = reference_matches | first %}
+              <small><a class="hny-option-link" data-placement="verified_price_affiliate_option" data-option-id="{{ reference_link.optionId | escape }}" href="{{ reference_link.affiliateUrl | escape }}" rel="sponsored nofollow noopener" target="_blank" aria-label="쿠팡에서 {{ offer.name | escape }} {{ reference_link.destinationOption | escape }} 옵션 확인">쿠팡에서 옵션 확인</a></small>
+              <small>쿠팡 옵션 · {{ reference_link.destinationOption | escape }}</small>
+            {% endif %}
+            <small><a class="hny-price-source" data-placement="price_source"{% if reference_matches.size == 1 %} data-option-id="{{ reference_link.optionId | escape }}" data-merchant-id="{{ reference_link.sourceMerchantId | escape }}"{% endif %} href="{{ offer.url | escape }}" rel="noopener" target="_blank" aria-label="{{ offer.name | escape }} 가격 확인 근거">가격 확인 근거</a></small>
+          {% endif %}
+        </th>
+        <td data-won="{{ offer.price }}">{{ offer.won | escape }}원</td>
+      </tr>
       {% endif %}
     {% endfor %}</tbody>
   </table>

@@ -322,5 +322,62 @@
         "totalWon": "42,890"
       }
     ]
+  },
+  "2026-06-29-2026-06-도시락통.md": {
+    "referenceOptions": [
+      {
+        "sourceUrl": "https://www.10x10.co.kr/shopping/category_prd.asp?itemid=7468895",
+        "sourceName": "모슈 페블 런치박스",
+        "sourceVariant": "화이트 블루",
+        "sourceMerchantId": "tenbyten",
+        "optionId": "mosh-lunchbox",
+        "affiliateUrl": "https://link.coupang.com/a/jhJO5qzHS8",
+        "destinationOption": "화이트 + 블루 · 1개"
+      },
+      {
+        "sourceUrl": "https://www.10x10.co.kr/shopping/category_prd.asp?itemid=7269825",
+        "sourceName": "글라스락 조이밴드 런치박스 1,200ml (컬러 택1)",
+        "sourceVariant": "조이밴드 1200ml 크림레몬",
+        "sourceMerchantId": "tenbyten",
+        "optionId": "glasslock-lunchbox",
+        "affiliateUrl": "https://link.coupang.com/a/jhJR3kFmWO",
+        "destinationOption": "1,200mL · 크림레몬 · 1개"
+      }
+    ]
+  },
+  "2026-06-24-2026-06-보조배터리.md": {
+    "referenceOptions": [
+      {
+        "sourceUrl": "https://www.gsshop.com/prd/prd.gs?prdid=1063454587",
+        "sourceName": "알로코리아 라이트 LCD 잔량표시 고속충전 보조배터리 22.5W 10000mah 1007PD",
+        "sourceVariant": "단일 구성",
+        "sourceMerchantId": "gsshop",
+        "optionId": "allo-1007pd",
+        "affiliateUrl": "https://link.coupang.com/a/jhJR8yf5em",
+        "destinationOption": "1007PD · 10,000mAh · 블랙"
+      },
+      {
+        "sourceUrl": "https://www.gsshop.com/prd/prd.gs?prdid=1100715479",
+        "sourceName": "알로코리아 대용량 일체형 미니 고속충전 보조배터리 20000mAh 2008PD",
+        "sourceVariant": "단일 구성",
+        "sourceMerchantId": "gsshop",
+        "optionId": "allo-2008pd",
+        "affiliateUrl": "https://link.coupang.com/a/jhJSaAnsTA",
+        "destinationOption": "2008PD · 20,000mAh · 베이지"
+      }
+    ]
+  },
+  "2026-01-02-2026-01-남자폼클렌징.md": {
+    "referenceOptions": [
+      {
+        "sourceUrl": "https://hairwax.co.kr/product/detail.html?product_no=4852",
+        "sourceName": "다슈 맨즈 아쿠아 딥 씨워터 폼 클렌징",
+        "sourceVariant": "150ml × 2개입",
+        "sourceMerchantId": "dashu",
+        "optionId": "dashu-cleanser-150ml-2",
+        "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF3899140&subid=honeyrank&pageKey=7000889704&itemId=6729681109&vendorItemId=87769135506&traceid=V0-153-bee511304c2a4b8b&clickBeacon=9f21e000-e815-11f0-bded-0f2377ade616%7E3&requestid=20260103050000977082747045&token=31850C%7CMIXED&landing_exp=APP_LANDING_A",
+        "destinationOption": "150mL × 2개"
+      }
+    ]
   }
 }
