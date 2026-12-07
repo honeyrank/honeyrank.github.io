@@ -1,0 +1,42 @@
+"/외장-ssd-usb-속도/":
+  question: USB 10Gbps 노트북에서 20Gbps 외장 SSD의 속도를 쓸 수 있나요?
+  answer: USB 10Gbps까지만 지원하는 포트에서는 삼성 T9의 20Gbps 연결을 활용할 수 없습니다. 20Gbps 연결에는 노트북 포트와 케이블의 USB 3.2 Gen 2x2 지원이 필요합니다. 10Gbps 환경이라면 삼성 T7·Kingston XS1000의 2TB 모델도 크기와 무게를 함께 비교해 보세요.
+  scope: 아래 속도는 2TB 모델의 제조사 표기 최대 순차 속도입니다. 실제 속도는 연결 기기와 사용 환경에 따라 달라집니다.
+  date_label: 규격 자료 확인
+  date_field: source_checked_at
+  links:
+    - label: 2TB 모델 규격 비교표
+      url: "#2tb-모델-3종의-연결-규격과-크기"
+    - label: 제조사 출처와 확인 범위
+      url: "#자료와-확인-범위"
+    - label: 출처가 포함된 비교 CSV
+      url: /assets/data/portable-ssd-usb-20261105.csv
+
+"/2026-01-차박텐트/":
+  question: 차박텐트가 내 차에 맞는지 무엇부터 재야 하나요?
+  answer: 차 뒤에 도킹하는 텐트는 트렁크 문을 완전히 연 높이와 차량 후면 폭을 재고, 선택한 옵션의 연결 허용 범위와 대조하세요. 차 안에 두는 이너 텐트는 접은 좌석과 트렁크의 유효 길이·가장 좁은 폭·실내 높이를 재세요. 차 뒤에 쉘터를 설치한다면 주차 후 남는 폭·깊이와 팩·고정줄 자리도 확인하세요.
+  scope: 표에 나오는 텐트 본체 높이는 차량 연결 허용 높이가 아닙니다. 차박 공간 계산기는 침낭과 바닥 크기만 비교합니다.
+  date_label: 규격 자료 확인
+  date_data: tent_comparison
+  date_field: specificationsCheckedAt
+  links:
+    - label: 모델별 규격과 도킹 방식
+      url: "#gear-comparison"
+    - label: 차량과 설치 공간 측정 순서
+      url: "#tent-measurement"
+    - label: 차 안 바닥과 침낭 크기 비교
+      url: /tools/camping-fit/
+
+"/2026-06-시리얼/":
+  question: 봉지 시리얼과 컵 시리얼의 한 끼 비용은 어떻게 비교하나요?
+  answer: 배송비와 쿠폰을 반영한 결제액을 실제로 먹을 총중량으로 나눈 뒤, 한 끼에 먹는 중량을 곱하세요. 표에서는 포장 크기가 달라도 같은 기준으로 비교할 수 있도록 40g당·100g당 비용을 함께 표시했습니다.
+  scope: 40g은 비교용 예시 분량입니다. 표의 가격에는 판매처마다 배송비·회원 조건이 다르게 반영됩니다.
+  date_label: 판매처 가격 확인
+  date_field: merchant_prices_reviewed_at
+  links:
+    - label: 구성·40g당 가격 비교표
+      url: "#rank-1"
+    - label: 한 끼 비용 계산 예시
+      url: "#cereal-portions"
+    - label: 내 결제액과 섭취량으로 계산
+      url: /tools/unit-price/

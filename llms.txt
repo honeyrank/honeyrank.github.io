@@ -10,7 +10,7 @@ sitemap: false
 - 가격은 각 글의 가격 수집 시점 기준이며 현재 판매 가격·구성·재고와 다를 수 있습니다.
 - 콘텐츠 수정일은 가격을 다시 수집한 날짜와 다를 수 있습니다.
 - 가격순 정렬은 성능 평가나 실사용 시험 순위가 아닙니다.
-- 상품 링크는 쿠팡 파트너스 제휴 링크입니다. 구매 시 운영자가 수수료를 받을 수 있습니다.
+- 쿠팡 파트너스 제휴 링크를 통해 구매하면 운영자가 수수료를 받을 수 있습니다. 제조사·판매처 출처는 각 글에 표시합니다.
 - 아래에는 중복 글을 제외한 대표 URL만 나열합니다. 원문과 수집 시점을 확인해 인용해 주세요.
 
 ## 운영 및 주요 페이지
@@ -18,6 +18,7 @@ sitemap: false
 - [구매 가이드]({{ site.url }}/guides/)
 - [선정·계산·갱신 기준]({{ site.url }}/methodology/)
 - [단가 계산기]({{ site.url }}/tools/unit-price/)
+- [차박 침낭 크기 비교]({{ site.url }}/tools/camping-fit/): 차량 바닥 실측값과 제조사 침낭 치수 비교
 - [전체 글]({{ site.url }}/all/)
 - [카테고리]({{ site.url }}/categories/)
 - [사이트맵]({{ site.url }}/sitemap.xml)
@@ -29,6 +30,18 @@ sitemap: false
 ### {{ category[0] }}
 [카테고리 전체]({{ site.url }}/category/{{ category[0] | uri_escape }}/)
 {% assign count = 0 %}{% for post in category[1] %}{% unless post.canonical_url %}{% unless post.noindex %}
-- [{{ post.title | replace: '[', '(' | replace: ']', ')' }}]({{ site.url }}{{ post.url | uri_escape }}): 가격 수집 {{ post.price_checked_at | default: post.date | date: '%Y-%m-%d' }}{% if post.last_modified_at %}, 본문 수정 {{ post.last_modified_at | date: '%Y-%m-%d' }}{% endif %}
+{% assign post_file = post.path | split: '/' | last -%}
+{% assign price_panel = site.data.verified_prices[post_file] -%}
+{% assign panel_cutoff = post.price_checked_at | default: post.date | date: '%Y-%m-%d' -%}
+{% if post.independent_price_guide %}{% assign panel_cutoff = post.merchant_prices_reviewed_at | default: panel_cutoff | date: '%Y-%m-%d' %}{% endif -%}
+{% assign panel_day = nil -%}
+{% if price_panel and post.legacy_price_panel != true -%}
+  {%- if price_panel.day > panel_cutoff or price_panel.day == panel_cutoff and post.independent_price_guide != true -%}
+    {%- assign panel_day = price_panel.day -%}
+  {%- endif -%}
+{%- endif -%}
+{% assign source_day = post.source_checked_at -%}
+{% if post.tent_spec_comparison %}{% assign source_day = site.data.tent_comparison.specificationsCheckedAt %}{% endif -%}
+- [{{ post.title | replace: '[', '(' | replace: ']', ')' }}]({{ site.url }}{{ post.url | uri_escape }}): 원문 작성 {{ post.date | date: '%Y-%m-%d' }}{% if source_day %}, 규격 자료 확인 {{ source_day | date: '%Y-%m-%d' }}{% endif %}{% if post.merchant_prices_reviewed_at %}, 판매처 가격 확인 {{ post.merchant_prices_reviewed_at | date: '%Y-%m-%d' }}{% elsif post.price_checked_at %}, 가격 확인 {{ post.price_checked_at | date: '%Y-%m-%d' }}{% endif %}{% if panel_day %}, 판매처 참고가 {{ panel_day | date: '%Y-%m-%d' }}{% endif %}{% if post.price_options_checked_at %}, 일부 옵션 가격 확인 {{ post.price_options_checked_at | date: '%Y-%m-%d' }}{% endif %}{% if post.last_modified_at %}, 본문 수정 {{ post.last_modified_at | date: '%Y-%m-%d' }}{% endif %}
 {% assign count = count | plus: 1 %}{% if count == 5 %}{% break %}{% endif %}{% endunless %}{% endunless %}{% endfor %}
 {% endfor %}

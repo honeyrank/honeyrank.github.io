@@ -38,6 +38,7 @@
 
 <!-- Organization만 홈에서 출력 (WebSite는 jekyll-seo-tag가 담당 — 중복 방지) -->
 {% if page.url == '/' %}
+<meta name="msvalidate.01" content="BC003F31D4E4EC10FB74DC7AE056AC04">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"{{ site.name }}","url":"{{ site.url }}{{ site.baseurl }}/","logo":"{{ site.url }}{{ site.baseurl }}/{{ site.logo }}"}
 </script>

@@ -24,6 +24,8 @@ post_class: post-template
     </div>
 </header>
 
+{% include comparison-answer.html %}
+
 <!-- Adsense under title if enabled from _config.yml (change your pub id and slot) -->
 {% if site.adsense == "enabled" %}
     {% include adsense-under-header.html %}

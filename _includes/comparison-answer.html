@@ -1,0 +1,17 @@
+{% unless page.canonical_url or page.noindex %}
+  {% assign answer_path = page.url | url_decode %}
+  {% assign comparison_answer = site.data.comparison_answers[answer_path] %}
+  {% if comparison_answer %}
+    {% assign answer_date = page[comparison_answer.date_field] %}
+    {% if comparison_answer.date_data %}
+      {% assign answer_date_source = site.data[comparison_answer.date_data] %}
+      {% assign answer_date = answer_date_source[comparison_answer.date_field] %}
+    {% endif %}
+    <section class="hny-comparison" id="comparison-answer" aria-labelledby="comparison-answer-heading">
+      <h2 id="comparison-answer-heading">{{ comparison_answer.question | escape }}</h2>
+      <p class="hny-answer">{{ comparison_answer.answer | escape }}</p>
+      <p class="hny-comparison-note">{{ comparison_answer.scope | escape }}{% if answer_date %} {{ comparison_answer.date_label | escape }} <time datetime="{{ answer_date | date: '%Y-%m-%d' }}">{{ answer_date | date: '%Y년 %-m월 %-d일' }}</time>.{% endif %}</p>
+      <p>{% for link in comparison_answer.links %}{% unless forloop.first %} · {% endunless %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}</p>
+    </section>
+  {% endif %}
+{% endunless %}
