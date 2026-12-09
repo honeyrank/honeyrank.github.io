@@ -1,17 +1,69 @@
 {% unless page.canonical_url or page.noindex %}
   {% assign buying_file = page.path | split: '/' | last %}
   {% assign buying_catalog = site.data.purchase_links[buying_file] %}
-  {% assign buying_search_options = buying_catalog.guideOptions | where: 'type', 'search' %}
-  {% if buying_search_options.size > 0 %}
-    <section id="article-buying-options" class="hny-comparison" aria-labelledby="article-buying-heading" data-comparison-id="article_purchase_options" data-content-version="article-purchases-20261209">
-      <h2 id="article-buying-heading">비교한 상품을 쿠팡에서 찾아보기</h2>
+  {% assign buying_has_exact = false %}
+  {% assign buying_has_search = false %}
+  {% assign buying_exact_fields = 'productId,itemId,vendorItemId,seller,variant,priceContext,checkedDay' | split: ',' %}
+  {% capture buying_links %}
+    {% for option in buying_catalog.guideOptions %}
+      {% assign buying_option_id = option.optionId | strip %}
+      {% assign buying_label = option.label | strip %}
+      {% if buying_option_id == empty or buying_label == empty %}{% continue %}{% endif %}
+      {% assign buying_link_prefix = option.affiliateUrl | slice: 0, 25 %}
+      {% assign buying_search_url = nil %}
+      {% assign buying_exact_allowed = false %}
+      {% if option.type == 'search' %}
+        {% assign buying_search_url = option.affiliateUrl %}
+      {% elsif option.type == 'exact' %}
+        {% assign buying_search_url = option.searchAffiliateUrl %}
+        {% assign buying_display_price = option.priceKRW | plus: 0 %}
+        {% if option.availability == 'purchase_button_enabled' and option.stockQuantity != 0 and buying_link_prefix == 'https://link.coupang.com/' and buying_display_price > 0 %}
+          {% assign buying_target = option.directUrl | split: '?' %}
+          {% assign buying_product = 'https://www.coupang.com/vp/products/' | append: option.productId %}
+          {% assign buying_item = 'itemId=' | append: option.itemId %}
+          {% assign buying_vendor_item = 'vendorItemId=' | append: option.vendorItemId %}
+          {% assign buying_query = buying_target[1] | split: '&' %}
+          {% if buying_target[0] == buying_product and buying_query contains buying_item and buying_query contains buying_vendor_item %}
+            {% assign buying_exact_allowed = true %}
+            {% for buying_field in buying_exact_fields %}
+              {% assign buying_field_value = option[buying_field] | strip %}
+              {% if buying_field_value == empty %}
+                {% assign buying_exact_allowed = false %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+      {% if buying_exact_allowed %}
+        {% assign buying_has_exact = true %}
+        <li>
+          <a class="hny-option-link" href="{{ option.affiliateUrl | escape }}" data-placement="comparison_option" data-option-id="{{ buying_option_id | escape }}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 {{ buying_label | escape }} 구매 옵션 보기</a>
+          <small class="hny-coupang-offer">
+            <strong>쿠팡 표시가 {{ option.priceWon | default: option.priceKRW | escape }}원</strong>
+            <span>판매자 {{ option.seller | escape }} · {{ option.variant | escape }}</span>
+            <span><time datetime="{{ option.checkedDay | escape }}">{{ option.checkedDay | date: '%Y.%m.%d' }}</time> 확인 · 확인 시 구매 가능{% if option.stockQuantity != nil %} · 잔여 {{ option.stockQuantity | escape }}개 표시{% endif %}</span>
+            <span>{{ option.priceContext | escape }}</span>
+            {% if option.shippingKRW != nil %}<span>배송비 {{ option.shippingWon | default: option.shippingKRW | escape }}원{% if option.displayedTotalKRW != nil %} · 배송비 포함 {{ option.totalWon | default: option.displayedTotalKRW | escape }}원{% endif %}</span>{% endif %}
+          </small>
+        </li>
+      {% else %}
+        {% assign buying_search_prefix = buying_search_url | slice: 0, 25 %}
+        {% if buying_search_prefix == 'https://link.coupang.com/' %}
+          {% assign buying_has_search = true %}
+          <li><a class="hny-option-link" href="{{ buying_search_url | escape }}" data-placement="comparison_affiliate_search" data-option-id="{{ buying_option_id | escape }}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 {{ buying_label | escape }} 검색</a></li>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign buying_links = buying_links | strip %}
+  {% if buying_links != empty %}
+    {% assign buying_heading_id = buying_catalog.guideHeadingId | default: 'article-buying-heading' %}
+    <section id="article-buying-options" class="hny-comparison" aria-labelledby="{{ buying_heading_id | escape }}" data-comparison-id="article_purchase_options" data-content-version="{{ buying_catalog.guideVersion | default: 'article-purchases-20261209' | escape }}">
+      <h2 id="{{ buying_heading_id | escape }}">비교한 상품을 쿠팡에서 찾아보기</h2>
       <p class="hny-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <p class="hny-comparison-note">상품명과 구성으로 찾는 검색 링크입니다. 결과에서 모델·판매자·구성·가격·재고를 확인하세요.</p>
-      <ul>
-        {% for option in buying_search_options %}
-          <li><a class="hny-option-link" href="{{ option.affiliateUrl | escape }}" data-placement="comparison_affiliate_search" data-option-id="{{ option.optionId | escape }}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 {{ option.label | escape }} 검색</a></li>
-        {% endfor %}
-      </ul>
+      <p class="hny-comparison-note">{% if buying_has_exact %}판매자·구성·표시가는 확인 당시 기준입니다. {% endif %}{% if buying_has_search %}검색 링크는 상품명과 구성으로 찾는 쿠팡 검색 결과입니다. {% endif %}구매 화면에서 모델·판매자·가격 조건·재고를 확인하세요.</p>
+      <ul>{{ buying_links }}</ul>
     </section>
   {% endif %}
 {% endunless %}

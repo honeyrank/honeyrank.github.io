@@ -42,7 +42,7 @@ post_class: post-template
 
 <!-- Content -->
 {% include article.html %}
-{% include guide-affiliate-options.html %}
+{% unless page.guide_options_in_article %}{% include guide-affiliate-options.html %}{% endunless %}
 {% if page.purchase_path_id %}</div>{% endif %}
 
 {% if page.editorial_topic or page.editorial_kind == 'new_topic' or page.title contains '차박텐트' %}

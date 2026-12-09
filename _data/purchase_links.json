@@ -384,15 +384,41 @@
     "guideOptions": [
       {
         "optionId": "ssd-t7-2tb",
-        "type": "search",
+        "type": "exact",
         "label": "삼성 T7 · 2TB · MU-PC2T0T",
-        "affiliateUrl": "https://link.coupang.com/a/jkQMBowFDU"
+        "affiliateUrl": "https://link.coupang.com/a/jk8pHWbCG4",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQMBowFDU",
+        "productId": "1593334322",
+        "itemId": "18593683759",
+        "vendorItemId": "87696445854",
+        "directUrl": "https://www.coupang.com/vp/products/1593334322?itemId=18593683759&vendorItemId=87696445854",
+        "seller": "삼성씨앤에이치(주)",
+        "variant": "삼성 T7 기본형 · 2TB · 타이탄 그레이",
+        "priceKRW": 689000,
+        "priceContext": "선택 옵션 표시가 · 무료배송 표시",
+        "stockQuantity": 5,
+        "availability": "purchase_button_enabled",
+        "priceWon": "689,000",
+        "checkedDay": "2026-12-09"
       },
       {
         "optionId": "ssd-t9-2tb",
-        "type": "search",
+        "type": "exact",
         "label": "삼성 T9 · 2TB · MU-PG2T0B",
-        "affiliateUrl": "https://link.coupang.com/a/jkQMBtv0A8"
+        "affiliateUrl": "https://link.coupang.com/a/jk8r5X7oI0",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQMBtv0A8",
+        "productId": "7701711535",
+        "itemId": "20622412251",
+        "vendorItemId": "87696633140",
+        "directUrl": "https://www.coupang.com/vp/products/7701711535?itemId=20622412251&vendorItemId=87696633140",
+        "seller": "삼성씨앤에이치(주)",
+        "variant": "MU-PG2T0B/WW · 2TB · 블랙",
+        "priceKRW": 699000,
+        "priceContext": "2TB 단품 표시가 · 무료배송 표시",
+        "stockQuantity": null,
+        "availability": "purchase_button_enabled",
+        "priceWon": "699,000",
+        "checkedDay": "2026-12-09"
       },
       {
         "optionId": "ssd-xs1000-2tb",
@@ -400,31 +426,72 @@
         "label": "Kingston XS1000 · 2TB · SXS1000/2000G",
         "affiliateUrl": "https://link.coupang.com/a/jkQMBxDK9c"
       }
-    ]
+    ],
+    "guideVersion": "article-purchases-exact-20261209"
   },
   "2026-06-16-2026-06-시리얼.md": {
     "guideOptions": [
       {
         "optionId": "cereal-kelloggs-granola-400g-2",
-        "type": "search",
+        "type": "exact",
         "label": "켈로그 리얼 그래놀라 · 400g × 2봉",
-        "affiliateUrl": "https://link.coupang.com/a/jkQMBBrZdY"
+        "affiliateUrl": "https://link.coupang.com/a/jk8pHGu66m",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQMBBrZdY",
+        "productId": "7012375223",
+        "itemId": "18824707272",
+        "vendorItemId": "79585359456",
+        "directUrl": "https://www.coupang.com/vp/products/7012375223?itemId=18824707272&vendorItemId=79585359456",
+        "seller": "주식회사 편한세상",
+        "variant": "리얼 그래놀라 오리지널 400g × 2봉",
+        "priceKRW": 12990,
+        "priceContext": "할인 표시가 · 무료배송 표시",
+        "stockQuantity": null,
+        "availability": "purchase_button_enabled",
+        "priceWon": "12,990",
+        "checkedDay": "2026-12-09"
       },
       {
         "optionId": "cereal-kelloggs-chex-40g-12",
-        "type": "search",
+        "type": "exact",
         "label": "켈로그 첵스초코 컵시리얼 · 40g × 12컵",
-        "affiliateUrl": "https://link.coupang.com/a/jkQMBFg0jI"
+        "affiliateUrl": "https://link.coupang.com/a/jk8pHyCUTI",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQMBFg0jI",
+        "productId": "1832326590",
+        "itemId": "22475472597",
+        "vendorItemId": "89518135507",
+        "directUrl": "https://www.coupang.com/vp/products/1832326590?itemId=22475472597&vendorItemId=89518135507",
+        "seller": "쿠팡",
+        "variant": "첵스초코 오곡 컵시리얼 40g × 12컵",
+        "priceKRW": 11340,
+        "priceContext": "540원 쿠폰 적용 표시가 · 무료배송 표시",
+        "stockQuantity": null,
+        "availability": "purchase_button_enabled",
+        "priceWon": "11,340",
+        "checkedDay": "2026-12-09"
       }
-    ]
+    ],
+    "guideVersion": "article-purchases-exact-20261209"
   },
   "2026-01-13-2026-01-외장하드.md": {
     "guideOptions": [
       {
         "optionId": "external-storage-lacie-2tb",
-        "type": "search",
+        "type": "exact",
         "label": "LaCie Rugged USB-C 휴대용 HDD · 2TB",
-        "affiliateUrl": "https://link.coupang.com/a/jkQMBJyUBU"
+        "affiliateUrl": "https://link.coupang.com/a/jk8pH2md7k",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQMBJyUBU",
+        "productId": "9207422888",
+        "itemId": "27193630599",
+        "vendorItemId": "95602876604",
+        "directUrl": "https://www.coupang.com/vp/products/9207422888?itemId=27193630599&vendorItemId=95602876604",
+        "seller": "말랑리빙",
+        "variant": "STFR2000800 · 2TB · 오렌지",
+        "priceKRW": 340000,
+        "priceContext": "해외구매대행 표시가 · 무료배송 표시 · 통관 및 반품 조건 확인",
+        "stockQuantity": null,
+        "availability": "purchase_button_enabled",
+        "priceWon": "340,000",
+        "checkedDay": "2026-12-09"
       },
       {
         "optionId": "external-storage-sandisk-extreme-2tb",
@@ -438,23 +505,51 @@
         "label": "SanDisk iXpand Flash Drive Go · 256GB",
         "affiliateUrl": "https://link.coupang.com/a/jkQMBP3Lga"
       }
-    ]
+    ],
+    "guideVersion": "article-purchases-exact-20261209"
   },
   "2026-01-04-2026-01-클렌징오일.md": {
     "guideOptions": [
       {
         "optionId": "cleanser-roundlab-dokdo-200ml",
-        "type": "search",
+        "type": "exact",
         "label": "라운드랩 1025 독도 클렌징 오일 · 200mL",
-        "affiliateUrl": "https://link.coupang.com/a/jkQMBWbuJE"
+        "affiliateUrl": "https://link.coupang.com/a/jk8pHP3TdA",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQMBWbuJE",
+        "productId": "6279527013",
+        "itemId": "12887354328",
+        "vendorItemId": "75869248954",
+        "directUrl": "https://www.coupang.com/vp/products/6279527013?itemId=12887354328&vendorItemId=75869248954",
+        "seller": "쿠팡",
+        "variant": "1025 독도 클렌징 오일 200mL × 1개",
+        "priceKRW": 14750,
+        "priceContext": "1개 옵션 표시가 · 무료배송 표시",
+        "stockQuantity": null,
+        "availability": "purchase_button_enabled",
+        "priceWon": "14,750",
+        "checkedDay": "2026-12-09"
       },
       {
         "optionId": "cleanser-manyofactory-200ml",
-        "type": "search",
+        "type": "exact",
         "label": "마녀공장 퓨어 클렌징 오일 · 200mL",
-        "affiliateUrl": "https://link.coupang.com/a/jkQMBZ1D9E"
+        "affiliateUrl": "https://link.coupang.com/a/jk8pHLgZI4",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQMBZ1D9E",
+        "productId": "8370947658",
+        "itemId": "16848033905",
+        "vendorItemId": "71207420901",
+        "directUrl": "https://www.coupang.com/vp/products/8370947658?itemId=16848033905&vendorItemId=71207420901",
+        "seller": "쿠팡",
+        "variant": "퓨어 클렌징 오일 200mL × 1개",
+        "priceKRW": 12250,
+        "priceContext": "와우할인 표시가 · 무료배송 표시",
+        "stockQuantity": null,
+        "availability": "purchase_button_enabled",
+        "priceWon": "12,250",
+        "checkedDay": "2026-12-09"
       }
-    ]
+    ],
+    "guideVersion": "article-purchases-exact-20261209"
   },
   "2026-01-03-2026-01-수분크림.md": {
     "referenceVersion": "verified-purchases-20261209",
@@ -469,5 +564,42 @@
         "destinationOption": "100mL × 1개"
       }
     ]
+  },
+  "2026-12-09-usb-c-허브-ssd-모니터.md": {
+    "guideHeadingId": "usb-c-hub-purchase",
+    "guideOptions": [
+      {
+        "optionId": "belkin-avc009-search",
+        "type": "exact",
+        "label": "벨킨 AVC009btSGY",
+        "affiliateUrl": "https://link.coupang.com/a/jk8pH9oTMy",
+        "searchAffiliateUrl": "https://link.coupang.com/a/jkQypRBgGW",
+        "productId": "5606654021",
+        "itemId": "9047626617",
+        "vendorItemId": "94692912865",
+        "directUrl": "https://www.coupang.com/vp/products/5606654021?itemId=9047626617&vendorItemId=94692912865",
+        "seller": "와이엠마켓",
+        "variant": "AVC009btSGY · 그레이 · 1개",
+        "priceKRW": 79100,
+        "priceContext": "새 상품 판매 옵션 표시가 · 무료배송 표시",
+        "stockQuantity": null,
+        "availability": "purchase_button_enabled",
+        "priceWon": "79,100",
+        "checkedDay": "2026-12-09"
+      },
+      {
+        "optionId": "anker-555-search",
+        "type": "search",
+        "label": "앤커 555 A8383",
+        "affiliateUrl": "https://link.coupang.com/a/jkQypTHTZk"
+      },
+      {
+        "optionId": "ugreen-revodok-pro-106-search",
+        "type": "search",
+        "label": "유그린 Revodok Pro 106 45363",
+        "affiliateUrl": "https://link.coupang.com/a/jkQypOkjw4"
+      }
+    ],
+    "guideVersion": "article-purchases-exact-20261209"
   }
 }
