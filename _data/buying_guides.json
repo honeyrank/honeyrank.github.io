@@ -94,5 +94,21 @@
     "hub": "unit",
     "title": "생수 묶음 비교: 병 용량·총 병 수와 100ml당 가격",
     "intent": "330mL와 1L 생수 묶음을 같은 총 용량 기준으로 비교하려면?"
+  },
+  {
+    "id": "usb-c-dock",
+    "keyword": "USB-C 허브",
+    "url": "/usb-c-허브-ssd-모니터/",
+    "hub": "device",
+    "title": "USB-C 허브 3종의 SSD 속도·HDMI·PD 조건 비교",
+    "intent": "모니터와 외장 SSD를 함께 쓸 USB-C 허브를 고르려면?"
+  },
+  {
+    "id": "shower-curtain-fit",
+    "keyword": "샤워커튼",
+    "url": "/2026-09-샤워커튼/",
+    "hub": "fit",
+    "title": "욕실 폭·길이와 봉·고리 구성을 확인하는 법",
+    "intent": "욕조나 샤워 공간에 맞는 커튼 길이는 어떻게 재나요?"
   }
 ]

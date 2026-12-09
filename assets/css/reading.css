@@ -113,3 +113,33 @@
 .hny-legacy-reference > summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
 .hny-legacy-reference > p { font-size: .92rem; line-height: 1.7; }
 [data-comparison-id] .hny-facts-table th:first-child { width: 280px; min-width: 260px; }
+
+.hny-page-share {
+  max-width: 680px;
+  margin: 1.5rem auto;
+  padding: .85rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+}
+.hny-page-share[hidden] { display: none; }
+.hny-page-share summary { cursor: pointer; font-weight: 650; }
+.hny-page-share-controls { display: flex; flex-wrap: wrap; gap: .65rem; align-items: end; margin-top: .75rem; }
+.hny-page-share-controls label { display: grid; gap: .2rem; margin: 0; min-width: 0; }
+.hny-page-share-address { flex: 1 1 230px; }
+.hny-page-share-controls select,
+.hny-page-share-controls input,
+.hny-page-share-controls button {
+  min-width: 0;
+  min-height: 42px;
+  padding: .45rem .6rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+.hny-page-share-controls input { width: 100%; }
+.hny-page-share-controls select option { color: #17233d; background: #fff; }
+.hny-page-share-controls button { cursor: pointer; font-weight: 650; }
+.hny-page-share [role="status"] { margin: .5rem 0 0; }
+.hny-page-share [role="status"]:empty { display: none; }

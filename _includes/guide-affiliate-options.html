@@ -1,0 +1,17 @@
+{% unless page.canonical_url or page.noindex %}
+  {% assign buying_file = page.path | split: '/' | last %}
+  {% assign buying_catalog = site.data.purchase_links[buying_file] %}
+  {% assign buying_search_options = buying_catalog.guideOptions | where: 'type', 'search' %}
+  {% if buying_search_options.size > 0 %}
+    <section id="article-buying-options" class="hny-comparison" aria-labelledby="article-buying-heading" data-comparison-id="article_purchase_options" data-content-version="article-purchases-20261209">
+      <h2 id="article-buying-heading">비교한 상품을 쿠팡에서 찾아보기</h2>
+      <p class="hny-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="hny-comparison-note">상품명과 구성으로 찾는 검색 링크입니다. 결과에서 모델·판매자·구성·가격·재고를 확인하세요.</p>
+      <ul>
+        {% for option in buying_search_options %}
+          <li><a class="hny-option-link" href="{{ option.affiliateUrl | escape }}" data-placement="comparison_affiliate_search" data-option-id="{{ option.optionId | escape }}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 {{ option.label | escape }} 검색</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endunless %}

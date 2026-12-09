@@ -49,7 +49,7 @@
   function comparison(node) {
     var section = ancestor(node, '[data-comparison-id]');
     var name = attr(section, 'data-comparison-id');
-    if (!['shampoo', 'tissue', 'ramen', 'car_tent', 'coffee', 'cleanser', 'seller_prices'].includes(name)) return null;
+    if (!['shampoo', 'tissue', 'ramen', 'car_tent', 'coffee', 'cleanser', 'seller_prices', 'article_purchase_options'].includes(name)) return null;
     return { node: section, id: name, version: identifier(attr(section, 'data-content-version')) || 'ux-20261105' };
   }
   function trackComparisons() {

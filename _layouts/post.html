@@ -42,6 +42,7 @@ post_class: post-template
 
 <!-- Content -->
 {% include article.html %}
+{% include guide-affiliate-options.html %}
 {% if page.purchase_path_id %}</div>{% endif %}
 
 {% if page.editorial_topic or page.editorial_kind == 'new_topic' or page.title contains '차박텐트' %}
@@ -50,6 +51,10 @@ post_class: post-template
 {% include partner-events.html category=event_category placement="article_campaigns" %}
 {% endunless %}
 {% endif %}
+
+{% unless page.canonical_url or page.noindex %}
+{% include page-share.html campaign="comparison_share" placement="article" %}
+{% endunless %}
 
 <!-- 본문 내 문맥형 내부링크 -->
 {% include inline-related.html %}

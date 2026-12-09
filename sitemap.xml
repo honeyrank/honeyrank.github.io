@@ -41,6 +41,7 @@ sitemap: false
     {% if page.url == '/about' or page.url == '/all/' or page.url == '/categories/' or page.discovery_page == true %}
   <url>
     <loc>{{ site.url }}{{ site.baseurl }}{{ page.url }}</loc>
+    {% if page.last_modified_at %}<lastmod>{{ page.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

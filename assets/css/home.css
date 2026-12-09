@@ -41,7 +41,7 @@
 .hny-home-more-categories a { display: inline-flex; align-items: center; min-height: 40px; padding: 7px 13px; border: 1px solid var(--hny-border, #e6e9ef); border-radius: 999px; color: var(--hny-home-muted); font-size: .875rem; line-height: 1.5; }
 .hny-home-more-categories a:hover { color: var(--hny-brand, #346aff); border-color: var(--hny-brand, #346aff); }
 .hny-home .hny-guide-paths,
-.hny-discover .hny-guide-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.hny-discover .hny-guide-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
 .hny-home .hny-guide-paths .hny-guide-card,
 .hny-discover .hny-guide-paths .hny-guide-card { display: flex; flex-direction: column; padding: 24px; }
 .hny-home .hny-guide-paths h3,

@@ -3,7 +3,7 @@ layout: default
 title: "꿀랭킹 — 상품 비교와 구매 가이드"
 description: "생활용품부터 식품, 디지털, 가전, 뷰티까지. 상품의 구성·가격·규격을 비교하고 나에게 맞는 구매 기준을 찾아보세요."
 ---
-<link rel="stylesheet" href="{{ '/assets/css/home.css?v=20261105' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/home.css?v=20261209' | relative_url }}">
 
 {% if paginator.page == 1 or paginator.page == nil %}
 <div class="hny-home">
@@ -36,6 +36,10 @@ description: "생활용품부터 식품, 디지털, 가전, 뷰티까지. 상품
         {% include select-comparison.html url=featured.url %}
         {% if selected_post %}{% include postbox.html post=selected_post selection=featured placement='home_comparison_card' %}{% endif %}
       {% endfor %}
+    </div>
+    <div class="hny-home-link-list">
+      <a href="{{ '/usb-c-허브-ssd-모니터/' | relative_url }}"><strong>외장 SSD·모니터를 쓸 USB-C 허브 고르기</strong><span>USB 포트 속도, 화면 출력, 노트북 충전 조건을 비교하세요.</span></a>
+      <a href="{{ '/2026-09-샤워커튼/' | relative_url }}"><strong>샤워커튼 치수와 봉·링 구성 비교</strong><span>욕실에서 재야 할 위치와 세트 옵션을 확인하세요.</span></a>
     </div>
   </section>
 

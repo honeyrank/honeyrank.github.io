@@ -18,8 +18,12 @@ var documents = [
   {% unless post.canonical_url or post.noindex or post.search == false %}
     {% assign text_content = post.content | split: '<!-- hny-rich -->' | last %}
     {% capture product_names %}{% assign headings = text_content | split: '<h3' %}{% for heading in headings offset:1 %} {{ heading | split: '</h3>' | first | split: '>' | last | strip_html }}{% endfor %}{% endcapture %}
+    {% assign post_path = post.url | url_decode %}
+    {% assign fallback_search_answer = site.data.comparison_answers[post_path] %}
+    {% assign search_answer = post.comparison_answer | default: fallback_search_answer %}
+    {% capture search_question %}{{ search_answer.question }} {{ post.search_terms | join: ' ' }}{% endcapture %}
     {% capture search_body %}{{ post.description }} {{ post.categories | join: ' ' }} {{ product_names }} {{ text_content | markdownify | strip_html | strip_newlines | truncate: 1100 }}{% endcapture %}
-    {{ separator }}{"url":{{ post.url | absolute_url | jsonify }},"title":{{ post.title | jsonify }},"excerpt":{{ post.description | strip_html | jsonify }},"body":{{ search_body | strip | jsonify }}}
+    {{ separator }}{"url":{{ post.url | absolute_url | jsonify }},"title":{{ post.title | jsonify }},"excerpt":{{ post.description | strip_html | jsonify }},"question":{{ search_question | strip | jsonify }},"body":{{ search_body | strip | jsonify }}}
     {% assign separator = ',' %}
   {% endunless %}
 {% endfor %}
@@ -61,7 +65,7 @@ var documents = [
     return true;
   }).map(function (doc) {
     return { url: doc.url, title: doc.title, body: String(doc.body || '').replace(/\s+/g, ' ').trim(),
-      excerpt: plainExcerpt(doc.excerpt) || plainExcerpt(doc.body), titleKey: compact(doc.title), bodyKey: compact(doc.body) };
+      excerpt: plainExcerpt(doc.excerpt) || plainExcerpt(doc.body), titleKey: compact(doc.title), questionKey: compact(doc.question), bodyKey: compact(doc.body) };
   });
 
   function find(term) {
@@ -70,10 +74,14 @@ var documents = [
     var terms = query.split(/\s+/);
     var phrase = terms.join('');
     return entries.map(function (entry) {
-      var text = entry.titleKey + ' ' + entry.bodyKey;
+      var text = entry.titleKey + ' ' + entry.questionKey + ' ' + entry.bodyKey;
       if (!terms.every(function (part) { return text.indexOf(part) !== -1; })) return null;
       var score = entry.titleKey === phrase ? 100 : entry.titleKey.indexOf(phrase) === 0 ? 80 : entry.titleKey.indexOf(phrase) !== -1 ? 60 : 0;
-      terms.forEach(function (part) { if (entry.titleKey.indexOf(part) !== -1) score += 10; });
+      if (entry.questionKey.includes(phrase)) score += 45;
+      terms.forEach(function (part) {
+        if (entry.titleKey.includes(part)) score += 10;
+        if (entry.questionKey.includes(part)) score += 4;
+      });
       return { url: entry.url, title: entry.title, body: entry.body, excerpt: entry.excerpt, score: score };
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score || a.title.localeCompare(b.title, 'ko'); }).slice(0, 30);
   }

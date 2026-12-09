@@ -379,5 +379,95 @@
         "destinationOption": "150mL × 2개"
       }
     ]
+  },
+  "2026-11-05-외장-ssd-usb-속도.md": {
+    "guideOptions": [
+      {
+        "optionId": "ssd-t7-2tb",
+        "type": "search",
+        "label": "삼성 T7 · 2TB · MU-PC2T0T",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBowFDU"
+      },
+      {
+        "optionId": "ssd-t9-2tb",
+        "type": "search",
+        "label": "삼성 T9 · 2TB · MU-PG2T0B",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBtv0A8"
+      },
+      {
+        "optionId": "ssd-xs1000-2tb",
+        "type": "search",
+        "label": "Kingston XS1000 · 2TB · SXS1000/2000G",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBxDK9c"
+      }
+    ]
+  },
+  "2026-06-16-2026-06-시리얼.md": {
+    "guideOptions": [
+      {
+        "optionId": "cereal-kelloggs-granola-400g-2",
+        "type": "search",
+        "label": "켈로그 리얼 그래놀라 · 400g × 2봉",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBBrZdY"
+      },
+      {
+        "optionId": "cereal-kelloggs-chex-40g-12",
+        "type": "search",
+        "label": "켈로그 첵스초코 컵시리얼 · 40g × 12컵",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBFg0jI"
+      }
+    ]
+  },
+  "2026-01-13-2026-01-외장하드.md": {
+    "guideOptions": [
+      {
+        "optionId": "external-storage-lacie-2tb",
+        "type": "search",
+        "label": "LaCie Rugged USB-C 휴대용 HDD · 2TB",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBJyUBU"
+      },
+      {
+        "optionId": "external-storage-sandisk-extreme-2tb",
+        "type": "search",
+        "label": "SanDisk Extreme Portable SSD · 2TB",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBMwliu"
+      },
+      {
+        "optionId": "external-storage-sandisk-ixpand-256",
+        "type": "search",
+        "label": "SanDisk iXpand Flash Drive Go · 256GB",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBP3Lga"
+      }
+    ]
+  },
+  "2026-01-04-2026-01-클렌징오일.md": {
+    "guideOptions": [
+      {
+        "optionId": "cleanser-roundlab-dokdo-200ml",
+        "type": "search",
+        "label": "라운드랩 1025 독도 클렌징 오일 · 200mL",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBWbuJE"
+      },
+      {
+        "optionId": "cleanser-manyofactory-200ml",
+        "type": "search",
+        "label": "마녀공장 퓨어 클렌징 오일 · 200mL",
+        "affiliateUrl": "https://link.coupang.com/a/jkQMBZ1D9E"
+      }
+    ]
+  },
+  "2026-01-03-2026-01-수분크림.md": {
+    "referenceVersion": "verified-purchases-20261209",
+    "referenceOptions": [
+      {
+        "sourceUrl": "https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=20447",
+        "sourceName": "일리윤 히알루론 모이스춰 수분크림",
+        "sourceVariant": "100ml × 1개",
+        "sourceMerchantId": "amore",
+        "optionId": "moisturizer-illiyoon-100ml-1",
+        "affiliateUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF3899140&subid=honeyrank&pageKey=1176713569&itemId=2155653933&vendorItemId=70153899684&traceid=V0-153-1916b055d546e264&requestid=20260103210000326148581471&token=31850C%7CMIXED&landing_exp=APP_LANDING_A",
+        "destinationOption": "100mL × 1개"
+      }
+    ]
   }
 }

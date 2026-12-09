@@ -8,4 +8,7 @@ layout: default
 
 {% include featured-image.html %}
 {% include article.html %}
+{% if page.url contains '/guides/' %}
+{% include page-share.html campaign="guide_share" placement="guide" %}
+{% endif %}
 {% include comments.html %}

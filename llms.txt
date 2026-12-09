@@ -22,7 +22,9 @@ sitemap: false
 - [전체 글]({{ site.url }}/all/)
 - [카테고리]({{ site.url }}/categories/)
 - [사이트맵]({{ site.url }}/sitemap.xml)
-- [피드]({{ site.url }}/feed.xml)
+- [새 글 RSS]({{ site.url }}/feed.xml)
+- [글 업데이트 RSS]({{ site.url }}/updates.xml)
+- [생활용품 설치·치수 확인]({{ site.url }}/guides/fit/): 샤워커튼·창 커튼·밀대 청소포에서 재는 위치와 옵션 치수
 
 ## 카테고리별 대표 글
 {% assign categories = site.categories | sort %}

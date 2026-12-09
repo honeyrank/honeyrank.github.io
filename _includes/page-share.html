@@ -1,0 +1,23 @@
+<details class="hny-page-share" data-page-share
+  data-share-url="{{ page.url | absolute_url | escape }}"
+  data-share-campaign="{{ page.share_campaign | default: include.campaign | escape }}"
+  data-share-content="{{ include.placement | escape }}"
+  hidden>
+  <summary>이 페이지 공유하기</summary>
+  <div class="hny-page-share-controls">
+    <label>공유 채널
+      <select data-share-channel>
+        {% for channel in site.data.share_channels %}
+        <option value="{{ channel.source | escape }}" data-medium="{{ channel.medium | escape }}">{{ channel.label | escape }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="hny-page-share-address">공유 주소
+      <input data-share-address type="url" value="{{ page.url | absolute_url | escape }}" readonly>
+    </label>
+    <button type="button" data-copy-share>링크 복사</button>
+  </div>
+  <p data-share-status role="status"></p>
+</details>
+<script src="{{ '/assets/js/share-links.js?v=20261209' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/page-share.js?v=20261209' | relative_url }}" defer></script>

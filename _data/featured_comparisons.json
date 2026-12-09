@@ -45,7 +45,7 @@
       "category": "디지털",
       "question": "10Gbps·20Gbps SSD, 내 노트북에 맞는 것은?",
       "selection_note": "제조사 규격과 포트·케이블 조건을 확인합니다. 실측 속도 비교는 아닙니다.",
-      "category_order": 1,
+      "category_order": 2,
       "home_order": 5
     },
     {
@@ -66,7 +66,7 @@
       "category": "디지털",
       "question": "HDD·SSD·아이폰 메모리, 백업 용도에 맞는 것은?",
       "selection_note": "서로 다른 저장장치의 용량·연결 방식·사용 조건을 구분합니다.",
-      "category_order": 2
+      "category_order": 3
     },
     {
       "id": "water",
@@ -114,7 +114,7 @@
       "category": "디지털",
       "question": "내 휴대폰 기종에 맞는 케이스 옵션을 확인하려면?",
       "selection_note": "기종 표기와 카드 수납·맥세이프 표기를 구분합니다.",
-      "category_order": 3
+      "category_order": 4
     },
     {
       "id": "batteries",
@@ -123,6 +123,22 @@
       "question": "AA·AAA 건전지 묶음은 무엇부터 확인할까요?",
       "selection_note": "기기 규격과 총 수량을 먼저 맞춰 비교합니다.",
       "category_order": 3
+    },
+    {
+      "id": "usb-c-dock",
+      "url": "/usb-c-허브-ssd-모니터/",
+      "category": "디지털",
+      "question": "모니터·외장 SSD·충전을 함께 쓸 때 어떤 허브가 맞을까요?",
+      "selection_note": "포트 속도와 화면 출력, PD 충전 조건을 제조사 자료로 비교합니다.",
+      "category_order": 1
+    },
+    {
+      "id": "shower-curtain-fit",
+      "url": "/2026-09-샤워커튼/",
+      "category": "리빙",
+      "question": "우리 욕실에 맞는 샤워커튼은 어디부터 재야 할까요?",
+      "selection_note": "욕실 치수와 봉·고리 구성을 따로 확인합니다.",
+      "category_order": 2
     }
   ],
   "related": [
@@ -213,6 +229,10 @@
         {
           "url": "/guides/device/",
           "label": "저장장치의 연결 규격과 선택 옵션 확인 순서"
+        },
+        {
+          "url": "/usb-c-허브-ssd-모니터/",
+          "label": "외장 저장장치와 모니터를 함께 연결할 허브 고르기"
         }
       ]
     },
@@ -226,6 +246,10 @@
         {
           "url": "/guides/device/",
           "label": "커넥터 모양과 연결 규격을 구분하는 방법"
+        },
+        {
+          "url": "/usb-c-허브-ssd-모니터/",
+          "label": "SSD·모니터·충전을 연결할 USB-C 허브 비교"
         }
       ]
     },
@@ -282,6 +306,10 @@
         {
           "url": "/guides/unit/",
           "label": "매·m·개 단위를 섞지 않고 비교하기"
+        },
+        {
+          "url": "/guides/fit/",
+          "label": "밀대 헤드와 생활용품 설치 치수 확인"
         }
       ]
     },
@@ -329,6 +357,37 @@
         {
           "url": "/guides/camping/",
           "label": "차박 장비의 치수를 확인하는 순서"
+        }
+      ]
+    },
+    {
+      "url": "/usb-c-허브-ssd-모니터/",
+      "links": [
+        {
+          "url": "/외장-ssd-usb-속도/",
+          "label": "USB 포트가 지원하는 외장 SSD 속도 확인"
+        },
+        {
+          "url": "/guides/device/",
+          "label": "내 기기의 연결 규격을 확인하는 순서"
+        }
+      ]
+    },
+    {
+      "url": "/2026-09-샤워커튼/",
+      "links": [
+        {
+          "url": "/guides/fit/",
+          "label": "커튼과 생활용품을 주문하기 전에 재야 할 위치"
+        }
+      ]
+    },
+    {
+      "url": "/2026-06-커튼/",
+      "links": [
+        {
+          "url": "/guides/fit/",
+          "label": "커튼봉과 걸이 기준으로 설치 치수 재기"
         }
       ]
     }

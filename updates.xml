@@ -1,0 +1,37 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>꿀랭킹 구매 가이드 업데이트</title>
+    <description>기존 상품 비교 글의 내용이 갱신되면 받아볼 수 있습니다.</description>
+    <link>{{ '/subscribe/' | absolute_url }}</link>
+    <atom:link href="{{ '/updates.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    <language>ko</language>
+    {%- capture update_keys -%}
+      {%- for post in site.posts -%}
+        {%- if post.last_modified_at and post.canonical_url == nil and post.noindex != true -%}
+          {%- assign created_day = post.date | date: '%Y-%m-%d' -%}
+          {%- assign updated_day = post.last_modified_at | date: '%Y-%m-%d' -%}
+          {%- if updated_day > created_day -%}{{ updated_day }}|{{ forloop.index0 }};{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {% assign recent_updates = update_keys | split: ';' | sort | reverse %}
+    {% for update_key in recent_updates limit:20 %}
+      {% assign parts = update_key | split: '|' %}
+      {% assign ordinal = parts[1] | plus: 0 %}
+      {% assign article = site.posts[ordinal] %}
+      {% assign article_url = article.url | absolute_url %}
+      <item>
+        <title>{{ article.title | xml_escape }}</title>
+        <description>{{ article.description | strip_html | xml_escape }}</description>
+        <pubDate>{{ article.last_modified_at | date_to_rfc822 }}</pubDate>
+        <link>{{ article_url | xml_escape }}</link>
+        <guid isPermaLink="false">{{ article_url | xml_escape }}#revision-{{ parts[0] }}</guid>
+      </item>
+    {% endfor %}
+  </channel>
+</rss>
