@@ -5,6 +5,8 @@
   {"source":"email","medium":"email","label":"이메일"},
   {"source":"geeknews","medium":"community","label":"GeekNews"},
   {"source":"disquiet","medium":"community","label":"디스콰이엇"},
+  {"source":"ppomppu","medium":"community","label":"뽐뿌"},
+  {"source":"clien","medium":"community","label":"클리앙"},
   {"source":"facebook","medium":"social","label":"Facebook"},
   {"source":"linkedin","medium":"social","label":"LinkedIn"},
   {"source":"x","medium":"social","label":"X"}

@@ -11,6 +11,7 @@
 <link rel="alternate" type="application/rss+xml" title="꿀랭킹 구매 가이드 업데이트" href="{{ '/updates.xml' | absolute_url }}">
 
 {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+{% if page.canonical_url and page.layout == "post" %}<meta http-equiv="refresh" content="0; url={{ page.canonical_url }}">{% endif %}
 
 <meta name="theme-color" content="#346aff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
