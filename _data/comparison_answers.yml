@@ -40,3 +40,15 @@
       url: "#cereal-portions"
     - label: 내 결제액과 섭취량으로 계산
       url: /tools/unit-price/
+
+"/2026-01-외장하드/":
+  question: 사진·파일 백업용 외장 저장장치는 무엇부터 고르나요?
+  answer: 컴퓨터에 2TB를 백업할 용도라면 확인한 Apple Store 가격 기준으로 LaCie 2TB HDD가 299,000원, SanDisk Extreme 2TB SSD가 999,000원이라 HDD가 700,000원 저렴합니다. 아이폰과 파일을 바로 주고받을 용도라면 휴대폰 단자부터 보세요. SanDisk iXpand Go 256GB는 Lightning 단자라 USB-C 아이폰에는 바로 꽂을 수 없습니다. 전송 속도는 USB-C라는 단자 모양이 아니라 드라이브·케이블·포트가 지원하는 규격으로 확인하세요.
+  scope: 가격은 Apple Store의 선택 용량 표시가입니다. 두 드라이브의 실제 속도와 용량은 직접 시험하지 않았습니다.
+  date_label: 판매처 가격 확인
+  date_field: merchant_prices_reviewed_at
+  links:
+    - label: 3종 용량·판매가 비교표
+      url: "#rank-1"
+    - label: 구매 전 자주 묻는 질문
+      url: "#storage-faq"

@@ -1,0 +1,13 @@
+{% comment %}Mark up a visible "hny-faq2" FAQ section when the post has no FAQPage JSON-LD yet. Text comes from the rendered page, so markup always matches what readers see.{% endcomment %}
+{% unless page.canonical_url or page.noindex %}
+{% assign faq_path = page.url | url_decode %}
+{% unless site.data.ai_search_study.frozen_paths contains faq_path %}
+{% if content contains '<!-- hny-faq2 -->' %}{% unless content contains '"@type":"FAQPage"' %}
+{% assign faq_section = content | split: '<!-- hny-faq2 -->' | last | split: '</section>' | first %}
+{% assign faq_parts = faq_section | split: '<h3' %}
+{% if faq_parts.size > 1 %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for part in faq_parts offset:1 %}{% assign faq_q = part | split: '</h3>' | first | split: '>' | shift | join: '>' | strip_html | normalize_whitespace | strip %}{% assign faq_a = part | split: '</h3>' | last | strip_html | normalize_whitespace | strip %}{% unless forloop.first %},{% endunless %}{"@type":"Question","name":{{ faq_q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ faq_a | jsonify }}}}{% endfor %}]}</script>
+{% endif %}
+{% endunless %}{% endif %}
+{% endunless %}
+{% endunless %}

@@ -1,0 +1,5 @@
+# jekyll-seo-tag reads this for BlogPosting.author. site.authors in _config.yml keeps the visible author box.
+honeyranking:
+  name: 꿀랭킹
+  type: Organization
+  url: https://honeyranking.com/about
