@@ -4,7 +4,9 @@
   {% assign comparison_answer = page.comparison_answer | default: fallback_answer %}
   {% if comparison_answer %}
     {% assign answer_date = nil %}
-    {% if comparison_answer.date_field and comparison_answer.date_label %}
+    {% if comparison_answer.date_value and comparison_answer.date_label %}
+      {% assign answer_date = comparison_answer.date_value %}
+    {% elsif comparison_answer.date_field and comparison_answer.date_label %}
       {% assign answer_date = page[comparison_answer.date_field] %}
       {% if comparison_answer.date_data %}
         {% assign answer_date_source = site.data[comparison_answer.date_data] %}
