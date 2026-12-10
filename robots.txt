@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://honeyranking.com/sitemap.xml
+
+#DaumWebMasterTool:3cdd788eaabe0f2bc28298cb29dc93842e125334f1dfb51a1fd3e631ac7b111c:m1kAuN4/ycfn4VlxFsfN/g==
