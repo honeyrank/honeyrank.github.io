@@ -1828,3 +1828,17 @@
       url: "#sleeping-bag-sizes"
     - label: "차 안 바닥과 침낭 크기 비교"
       url: "/tools/camping-fit/"
+
+"/설-통조림-선물세트-구성/":
+  question: 햄·참치 통조림 선물세트는 무엇으로 비교해야 하나요?
+  answer: 호수 이름 대신 캔 하나의 용량과 개수를 확인해 총중량을 계산하세요. 판매처 고시 기준 스팸 클래식 8호는 200g 9캔으로 1,800g, 동원참치 O-24호는 85~90g 24캔으로 2,070g, 동원참치 프로틴30 기획은 135g 12캔으로 1,620g입니다. 결제액을 총중량으로 나누면 100g당 비용을 같은 기준으로 비교할 수 있습니다.
+  scope: 판매처 상품 고시의 구성을 옮긴 값입니다. 가격과 시즌 구성은 판매처와 날짜에 따라 달라집니다.
+  date_label: 판매처 자료 확인
+  date_field: source_checked_at
+  links:
+    - label: 세트 3종 캔 구성표
+      url: "#gift-set-comparison"
+    - label: 100g당 비용 계산 방법
+      url: "#unit-cost"
+    - label: 단가 계산기
+      url: /tools/unit-price/
