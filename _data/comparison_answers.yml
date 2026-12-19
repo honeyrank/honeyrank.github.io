@@ -1842,3 +1842,17 @@
       url: "#unit-cost"
     - label: 단가 계산기
       url: /tools/unit-price/
+
+"/전기매트-온수매트-소비전력/":
+  question: 온수매트와 전기매트 중 무엇이 전기를 덜 쓰나요?
+  answer: 판매처 고시 기준으로 비교한 온수매트 2종은 정격 300W·480W, 전기매트 3종은 140~200W입니다. 하루 8시간 30일 최대 전력량은 480W가 115.2kWh, 150W가 36kWh입니다. 실제 사용량은 온도 설정에 따라 이보다 낮을 수 있으니 같은 크기끼리 정격 소비전력부터 비교하세요.
+  scope: 판매처 상품 고시의 정격값이며 실측이 아닙니다.
+  date_label: 판매처 자료 확인
+  date_field: source_checked_at
+  links:
+    - label: 모델 5종 비교표
+      url: "#mat-comparison"
+    - label: 한 달 최대 전력량 계산
+      url: "#power-calc"
+    - label: 전기히터 비교
+      url: /2026-10-전기히터/
