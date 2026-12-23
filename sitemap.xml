@@ -10,7 +10,7 @@ sitemap: false
     <priority>1.0</priority>
   </url>
 {% for post in site.posts %}
-{% unless post.canonical_url %}
+{% unless post.canonical_url or post.noindex %}
   <url>
     <loc>{{ site.url }}{{ site.baseurl }}{{ post.url }}</loc>
     {% assign article_modified = post.last_modified_at | default: post.date | date: '%s' | plus: 0 %}
