@@ -25,6 +25,19 @@ description: "생활용품부터 식품, 디지털, 가전, 뷰티까지. 상품
     {% include home-categories.html %}
   </section>
 
+  <section class="hny-home-section" aria-labelledby="home-latest-heading" data-placement="home_latest">
+    <div class="hny-home-section-heading">
+      <div><h2 id="home-latest-heading">최근 올라온 비교 글</h2><p>새로 발행한 상품 비교 글을 먼저 살펴보세요.</p></div>
+      <a class="hny-home-section-link" href="{{ '/all/' | relative_url }}">전체 상품 보기 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="blog-grid-container">
+      {% assign latest_posts = site.posts | where_exp: 'post', 'post.canonical_url == nil' %}
+      {% for post in latest_posts limit: 4 %}
+        {% include postbox.html post=post placement='home_latest_card' %}
+      {% endfor %}
+    </div>
+  </section>
+
   <section class="hny-home-section" aria-labelledby="home-comparisons-heading" data-placement="home_comparisons">
     <div class="hny-home-section-heading">
       <div><h2 id="home-comparisons-heading">구매 질문으로 살펴보는 상품 비교</h2><p>구성·규격을 비교할 자료가 있는 글부터 살펴보세요. 가격 자료와 글 수정일은 따로 표시합니다.</p></div>
