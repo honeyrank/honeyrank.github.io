@@ -13,7 +13,7 @@ layout: default
 
     {% include partner-events.html %}
 
-    {% assign catPosts = site.posts | where_exp: "post", "post.categories contains page.category" | where_exp: "post", "post.canonical_url == nil" %}
+    {% assign catPosts = site.posts | where_exp: "post", "post.categories contains page.category" | where_exp: "post", "post.canonical_url == nil" | where_exp: "post", "post.noindex == nil" %}
     <p class="hny-muted" style="text-align:center;font-size:14px;margin-bottom:24px;">총 {{ catPosts | size }}개의 글</p>
 
     {% assign category_selections = site.data.featured_comparisons.items | where: 'category', page.category | sort: 'category_order' %}

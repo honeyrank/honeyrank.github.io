@@ -19,7 +19,7 @@
   {% for post in site.posts %}
     {% assign fallback_path = post.url | url_decode %}
     {% assign fallback_token = fallback_path | prepend: '|' | append: '|' %}
-    {% if maxRelatedCounter < 3 and fallback_path != current_path and post.canonical_url == nil %}
+    {% if maxRelatedCounter < 3 and fallback_path != current_path and post.canonical_url == nil and post.noindex == nil %}
       {% if post.categories contains related_category %}{% unless related_selected_paths contains fallback_token %}
         {% include postbox.html placement='related_comparison_card' %}
         {% assign related_selected_paths = related_selected_paths | append: fallback_path | append: '|' %}

@@ -6,13 +6,13 @@ description: "생활용품부터 식품·디지털·가전까지, 꿀랭킹의 �
 toc: false
 ---
 
-{% assign current_posts = site.posts | where_exp: "post", "post.canonical_url == nil" %}
+{% assign current_posts = site.posts | where_exp: "post", "post.canonical_url == nil" | where_exp: "post", "post.noindex == nil" %}
 <div class="hny-directory">
   <p class="hny-directory-intro">{{ current_posts | size }}개의 상품 비교 글을 분야별로 모았습니다. 카테고리를 펼쳐 원하는 상품을 찾아보세요.</p>
   <p class="hny-directory-link"><a href="{{ '/categories/' | relative_url }}">카테고리 카드로 보기 <span aria-hidden="true">→</span></a></p>
   {% assign allCats = site.categories | sort %}
   {% for cat in allCats %}
-  {% assign category_posts = cat[1] | where_exp: "post", "post.canonical_url == nil" %}
+  {% assign category_posts = cat[1] | where_exp: "post", "post.canonical_url == nil" | where_exp: "post", "post.noindex == nil" %}
   {% if category_posts.size > 0 %}
   <details class="hny-directory-group"{% if forloop.first %} open{% endif %}>
     <summary><span>{{ cat[0] }}</span><span class="hny-count">{{ category_posts | size }}개</span></summary>

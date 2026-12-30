@@ -11,7 +11,7 @@ layout: null
     <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <generator>Jekyll v{{ jekyll.version }}</generator>
-    {% assign canonical_posts = site.posts | where_exp: "post", "post.canonical_url == nil" %}
+    {% assign canonical_posts = site.posts | where_exp: "post", "post.canonical_url == nil" | where_exp: "post", "post.noindex == nil" %}
     {% for post in canonical_posts limit:20 %}
       <item>
         <title>{{ post.title | xml_escape }}</title>

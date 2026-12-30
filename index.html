@@ -31,7 +31,7 @@ description: "생활용품부터 식품, 디지털, 가전, 뷰티까지. 상품
       <a class="hny-home-section-link" href="{{ '/all/' | relative_url }}">전체 상품 보기 <span aria-hidden="true">→</span></a>
     </div>
     <div class="blog-grid-container">
-      {% assign latest_posts = site.posts | where_exp: 'post', 'post.canonical_url == nil' %}
+      {% assign latest_posts = site.posts | where_exp: 'post', 'post.canonical_url == nil' | where_exp: 'post', 'post.noindex == nil' %}
       {% for post in latest_posts limit: 4 %}
         {% include postbox.html post=post placement='home_latest_card' %}
       {% endfor %}
@@ -82,6 +82,6 @@ description: "생활용품부터 식품, 디지털, 가전, 뷰티까지. 상품
   <p class="hny-eyebrow">상품 비교</p><h1 id="archive-heading">상품 비교 더 보기</h1>
   <p>찾는 상품이 있다면 분야별 전체 목록에서 확인하세요.</p>
   <div class="hny-home-actions"><a class="hny-home-action hny-home-action-primary" href="{{ '/all/' | relative_url }}">전체 상품 보기 <span aria-hidden="true">→</span></a><a class="hny-home-action hny-home-action-secondary" href="{{ '/' | relative_url }}">홈으로</a></div>
-  <div class="blog-grid-container">{% for post in paginator.posts %}{% unless post.canonical_url %}{% include postbox.html %}{% endunless %}{% endfor %}</div>
+  <div class="blog-grid-container">{% for post in paginator.posts %}{% unless post.canonical_url or post.noindex %}{% include postbox.html %}{% endunless %}{% endfor %}</div>
 </section>
 {% endif %}

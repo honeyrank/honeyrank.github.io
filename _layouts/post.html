@@ -75,6 +75,13 @@ post_class: post-template
 <!-- Share -->
 <!-- {% include share.html %} -->
 
+{% unless page.canonical_url or page.noindex %}
+<section class="hny-reading-related" aria-labelledby="unit-price-tool" data-placement="article_unit_price_tool">
+  <h2 id="unit-price-tool">묶음 크기가 다르면 단가로 비교하세요</h2>
+  <p>가격과 용량·개수를 넣으면 100g당·100ml당·개당 가격을 같은 기준으로 계산해 드립니다. <a href="{{ '/tools/unit-price/' | relative_url }}">단가 계산기 열기</a></p>
+</section>
+{% endunless %}
+
 <!-- Related Post -->
 {% include related-posts.html %}
 
